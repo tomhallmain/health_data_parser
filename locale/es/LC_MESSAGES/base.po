@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-10-01 07:53-0400\n"
+"PO-Revision-Date: 2026-12-30 18:58-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: es Team <<EMAIL>>\n"
 "Language: es\n"
@@ -138,7 +138,8 @@ msgid ""
 "    -v, --verbose\n"
 "        Run in verbose mode\n"
 msgstr ""
-" Uso:\n"
+"\n"
+"Uso:\n"
 "\n"
 "   $ health-data-parser-reports path/to/observation_data.csv [options]\n"
 "\n"
@@ -148,7 +149,7 @@ msgstr ""
 "        Muestra este texto de ayuda\n"
 "\n"
 "    -v, --verbose\n"
-"        Ejecuta en modo detallado "
+"        Ejecuta en modo detallado\n"
 
 #: src/health_data_parser/cli/parse.py:17
 msgid ""
@@ -477,12 +478,12 @@ msgstr "Max"
 #: src/health_data_parser/gui/models.py:96
 #: src/health_data_parser/reporting/pdf/report.py:233
 msgid "Average"
-msgstr "Regular"
+msgstr "Promedio"
 
 #: src/health_data_parser/gui/models.py:96
 #: src/health_data_parser/reporting/pdf/report.py:233
 msgid "Count"
-msgstr "Conde"
+msgstr "Conteo"
 
 #: src/health_data_parser/gui/models.py:158
 msgid "Name"
@@ -622,7 +623,7 @@ msgstr "Cualquiera"
 
 #: src/health_data_parser/gui/run_panel.py:76
 msgid "Set"
-msgstr "Fije"
+msgstr "Establecer"
 
 #: src/health_data_parser/gui/run_panel.py:93
 msgid "Input Files"
@@ -876,7 +877,7 @@ msgstr "Archivos CSV (*.csv);;Todos los archivos (*)"
 
 #: src/health_data_parser/gui/widgets.py:54
 msgid "Browse..."
-msgstr "Examine..."
+msgstr "Examinar..."
 
 #: src/health_data_parser/gui/widgets.py:136
 msgid "Add"
@@ -1319,7 +1320,7 @@ msgstr "Código de observación"
 #: src/health_data_parser/reporting/pdf/report.py:443
 #: tests/reporting/test_pdf_report_sections.py:115
 msgid "{0} (continued)"
-msgstr "{0} (continuado)"
+msgstr "{0} (continuación)"
 
 #: src/health_data_parser/reporting/pdf/report.py:477
 msgid "Total readings:"

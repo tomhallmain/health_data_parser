@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-10-01 07:53-0400\n"
+"PO-Revision-Date: 2026-12-30 18:58-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: fr Team <<EMAIL>>\n"
 "Language: fr\n"
@@ -139,7 +139,8 @@ msgid ""
 "    -v, --verbose\n"
 "        Run in verbose mode\n"
 msgstr ""
-" Utilisation :\n"
+"\n"
+"Utilisation :\n"
 "\n"
 "   $ health-data-parser-reports path/to/observation_data.csv [options]\n"
 "\n"
@@ -149,7 +150,7 @@ msgstr ""
 "        Affiche ce texte d'aide\n"
 "\n"
 "    -v, --verbose\n"
-"        Exécute en mode verbeux "
+"        Exécute en mode verbeux\n"
 
 #: src/health_data_parser/cli/parse.py:17
 msgid ""
@@ -1023,7 +1024,7 @@ msgstr "Minutes du stand Apple"
 
 #: src/health_data_parser/model/vitals.py:29
 msgid "Steps"
-msgstr "Étapes"
+msgstr "Pas"
 
 #: src/health_data_parser/reporting/outputs.py:35
 msgid "Laboratory Abnormal Results from Apple Health Data by Code"
@@ -1121,7 +1122,7 @@ msgstr "Fréquence cardiaque moyenne, pas et minutes debout par jour"
 
 #: src/health_data_parser/reporting/charts/vitals.py:224
 msgid "Apple steps"
-msgstr "Étapes Apple"
+msgstr "Pas Apple"
 
 #: src/health_data_parser/reporting/charts/vitals.py:226
 msgid "BPM / stand min"

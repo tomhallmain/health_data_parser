@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-10-01 07:53-0400\n"
+"PO-Revision-Date: 2026-12-30 18:58-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: de Team <<EMAIL>>\n"
 "Language: de\n"
@@ -137,7 +137,8 @@ msgid ""
 "    -v, --verbose\n"
 "        Run in verbose mode\n"
 msgstr ""
-" Verwendung:\n"
+"\n"
+"Verwendung:\n"
 "\n"
 "   $ health-data-parser-reports path/to/observation_data.csv [options]\n"
 "\n"
@@ -147,7 +148,7 @@ msgstr ""
 "        Gibt diesen Hilfetext aus\n"
 "\n"
 "    -v, --verbose\n"
-"        Führt im ausführlichen Modus aus "
+"        Führt im ausführlichen Modus aus\n"
 
 #: src/health_data_parser/cli/parse.py:17
 msgid ""
@@ -170,7 +171,7 @@ msgstr ""
 
 #: src/health_data_parser/cli/parse.py:32
 msgid "Do not parse export.xml (much faster)"
-msgstr "Export.xml nicht parsen (viel schneller)"
+msgstr "export.xml nicht parsen (viel schneller)"
 
 #: src/health_data_parser/cli/parse.py:33
 msgid "Exclude results from before this year"
@@ -186,8 +187,8 @@ msgid ""
 "report text mixed into a single observation)"
 msgstr ""
 "Beobachtungen mit übermäßig langen Ergebniswerten ausschließen "
-"(vollständiger Diagnostikbericht, der in einer einzelnen Beobachtung "
-"gemischt ist)"
+"(vollständiger Diagnoseberichtstext, der in eine einzelne Beobachtung "
+"gemischt wurde)"
 
 #: src/health_data_parser/cli/parse.py:40
 msgid ""
@@ -202,8 +203,9 @@ msgid ""
 "How close to either end of a range counts as abnormal (default 0.15, i.e. "
 "15%%; absolute value must be under 0.5)"
 msgstr ""
-"Wie nah an einem der Enden eines Bereichs als abnormal gezählt wird "
-"(Standardwert 0.15, d. h. 15%%; Absolutwert muss unter 0.5 liegen)"
+"Wie nah an einem der Enden eines Bereichs ein Wert liegen muss, um als "
+"abnormal zu gelten (Standardwert 0.15, d. h. 15%%; Absolutwert muss unter "
+"0.5 liegen)"
 
 #: src/health_data_parser/cli/parse.py:46
 msgid ""
@@ -306,7 +308,7 @@ msgstr "Lese benutzerdefinierte Datendateien..."
 
 #: src/health_data_parser/gui/main_window.py:35
 msgid "Parsing export.xml..."
-msgstr "Export.xml wird analysiert..."
+msgstr "export.xml wird analysiert..."
 
 #: src/health_data_parser/gui/main_window.py:36
 msgid "Reading clinical records..."
@@ -326,7 +328,7 @@ msgstr "Ausgabedateien und PDF werden erstellt..."
 
 #: src/health_data_parser/gui/main_window.py:63
 msgid "Apple Health Data Parser"
-msgstr "Apple‑Gesundheitsdaten‑Parser"
+msgstr "Apple Health-Daten-Parser"
 
 #: src/health_data_parser/gui/main_window.py:79
 msgid "Generate Report"
@@ -395,7 +397,7 @@ msgstr "Bericht erstellt."
 
 #: src/health_data_parser/gui/main_window.py:249
 msgid "Report Failed"
-msgstr "Bericht fehlgeschlagen"
+msgstr "Berichterstellung fehlgeschlagen"
 
 #: src/health_data_parser/gui/main_window.py:254
 msgid "Cancelled."
@@ -417,7 +419,7 @@ msgstr "Fehler beim Laden der Ergebnisse: {0}"
 
 #: src/health_data_parser/gui/main_window.py:274
 msgid "No {0} found in {1}."
-msgstr "Kein {0} gefunden in {1}."
+msgstr "{0} nicht in {1} gefunden."
 
 #: src/health_data_parser/gui/main_window.py:319
 msgid "Failed to create symptom file: {0}"
@@ -449,7 +451,7 @@ msgstr "Status"
 #: src/health_data_parser/gui/models.py:95
 #: src/health_data_parser/reporting/pdf/report.py:232
 msgid "Vital"
-msgstr "Wesentlich"
+msgstr "Vitalwert"
 
 #: src/health_data_parser/gui/models.py:95
 #: src/health_data_parser/reporting/pdf/report.py:232
@@ -515,7 +517,7 @@ msgstr "Lange Werte überspringen"
 
 #: src/health_data_parser/gui/run_panel.py:26
 msgid "Add all vital sign readings to the JSON"
-msgstr "Füge alle Vitalzeichenwerte zum JSON hinzu"
+msgstr "Alle Vitalzeichenwerte zum JSON hinzufügen"
 
 #: src/health_data_parser/gui/run_panel.py:27
 msgid "Skip abnormal results that are in range"
@@ -575,7 +577,7 @@ msgstr "Pfund (lb)"
 
 #: src/health_data_parser/gui/run_panel.py:44
 msgid "Temperature unit:"
-msgstr "Temperatur-Einheit:"
+msgstr "Temperatureinheit:"
 
 #: src/health_data_parser/gui/run_panel.py:45
 msgid "Celsius (°C)"
@@ -615,7 +617,7 @@ msgstr "Verwalten..."
 
 #: src/health_data_parser/gui/run_panel.py:69
 msgid "Any"
-msgstr "Irgendein"
+msgstr "Alle"
 
 #: src/health_data_parser/gui/run_panel.py:76
 msgid "Set"
@@ -655,7 +657,7 @@ msgstr "Startjahr:"
 
 #: src/health_data_parser/gui/run_panel.py:107
 msgid "Skip dates:"
-msgstr "Termine überspringen:"
+msgstr "Daten überspringen:"
 
 #: src/health_data_parser/gui/run_panel.py:108
 msgid "In-range abnormal boundary:"
@@ -961,7 +963,7 @@ msgstr "Hoch im Bereich"
 #: tests/test_pipeline.py:121 tests/test_pipeline.py:129
 #: tests/test_pipeline.py:170
 msgid "HIGH OUT OF RANGE"
-msgstr "Zu hoch (außerhalb)"
+msgstr "HOCH AUSSERHALB DES BEREICHES"
 
 #: src/health_data_parser/model/vitals.py:17
 msgid "Height"
@@ -997,7 +999,7 @@ msgstr "Systolischer Blutdruck"
 
 #: src/health_data_parser/model/vitals.py:25
 msgid "BP Diastolic"
-msgstr "BP Diastolisch"
+msgstr "Diastolischer Blutdruck"
 
 #: src/health_data_parser/model/vitals.py:26
 msgid "Heart rate variability"
@@ -1200,10 +1202,10 @@ msgid ""
 "tables represents the most recent range available. A result classified as "
 "abnormal by an old range may be acceptable within current ranges."
 msgstr ""
-"HIRWEIS: Referenzbereiche für Tests sind nicht statisch. Der in allen "
+"HINWEIS: Referenzbereiche für Tests sind nicht statisch. Der in allen "
 "Tabellen angezeigte Bereich stellt den aktuellsten verfügbaren Bereich dar. "
-"Ein Ergebnis, das nach einem alten Bereich als abnormal eingestuft wird, "
-"kann innerhalb der aktuellen Bereiche akzeptabel sein."
+"Ein Ergebnis, das nach einem alten Bereich als abnorm eingestuft wird, kann "
+"innerhalb der aktuellen Bereiche akzeptabel sein."
 
 #: src/health_data_parser/reporting/pdf/report.py:279
 msgid ""
@@ -1246,7 +1248,7 @@ msgstr "Abnormale Ergebnisse nach Code – Zusammenfassung"
 
 #: src/health_data_parser/reporting/pdf/report.py:304
 msgid "Abnormal Results By Code Detail"
-msgstr "Abnormale Ergebnisse nach Code-Detail"
+msgstr "Abnormale Ergebnisse nach Code – Detail"
 
 #: src/health_data_parser/reporting/pdf/report.py:306
 #: src/health_data_parser/reporting/pdf/report.py:374
@@ -1354,8 +1356,9 @@ msgid ""
 "The reliability of motion data may be questionable."
 msgstr ""
 "\"Motion\"-Daten in Apple‑Wearable‑Beobachtungen gefunden. Alle "
-"Pulsmessungen in klinischen Aufgabendaten werden als im ruhigen Zustand "
-"angenommen. Die Zuverlässigkeit von Bewegungsdaten kann fraglich sein."
+"Pulsmessungen in den Daten klinischer Aufzeichnungen werden als im "
+"Ruhezustand angenommen. Die Zuverlässigkeit von Bewegungsdaten kann fraglich"
+" sein."
 
 #: src/health_data_parser/reporting/pdf/report.py:507
 msgid ""
@@ -1384,7 +1387,7 @@ msgid ""
 " will be higher, while true step count may vary in either direction from "
 "recorded values."
 msgstr ""
-"„Schritte“ und „Steh‑Minuten“ Daten aus Apple‑Wearable‑Beobachtungen "
+"„Schritte“- und „Steh‑Minuten“-Daten aus Apple‑Wearable‑Beobachtungen "
 "gefunden. Steh‑Minuten werden normalerweise nur gezählt, wenn man in "
 "Bewegung ist, daher sind die tatsächlichen Steh‑Minuten höher, während die "
 "tatsächliche Schrittzahl in beide Richtungen von den aufgezeichneten Werten "

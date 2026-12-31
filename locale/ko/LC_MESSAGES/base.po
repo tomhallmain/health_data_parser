@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-10-01 07:53-0400\n"
+"PO-Revision-Date: 2026-12-30 18:58-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ko Team <<EMAIL>>\n"
 "Language: ko\n"
@@ -131,7 +131,8 @@ msgid ""
 "    -v, --verbose\n"
 "        Run in verbose mode\n"
 msgstr ""
-" 사용법:\n"
+"\n"
+"사용법:\n"
 "\n"
 "   $ health-data-parser-reports path/to/observation_data.csv [options]\n"
 "\n"
@@ -141,7 +142,7 @@ msgstr ""
 "        이 도움말 텍스트를 출력합니다.\n"
 "\n"
 "    -v, --verbose\n"
-"        자세한 모드로 실행합니다 "
+"        자세한 모드로 실행합니다\n"
 
 #: src/health_data_parser/cli/parse.py:17
 msgid ""
@@ -744,7 +745,7 @@ msgstr "삭제 실행 취소"
 
 #: src/health_data_parser/gui/symptoms.py:174
 msgid "Search names, medications, stimulants and comments"
-msgstr "이름, 약물, 자극제 및 댓글 검색"
+msgstr "이름, 약물, 각성제 및 메모 검색"
 
 #: src/health_data_parser/gui/symptoms.py:177
 msgid "Show resolved"
@@ -983,7 +984,7 @@ msgstr "SpO2"
 #: src/health_data_parser/model/vitals.py:28
 #: src/health_data_parser/reporting/charts/vitals.py:225
 msgid "Apple stand minutes"
-msgstr "Apple 스탠드 회의록"
+msgstr "Apple 스탠딩 분"
 
 #: src/health_data_parser/model/vitals.py:29
 msgid "Steps"
@@ -1120,7 +1121,7 @@ msgstr "연령"
 
 #: src/health_data_parser/reporting/pdf/report.py:200
 msgid "Sex"
-msgstr "섹스"
+msgstr "성별"
 
 #: src/health_data_parser/reporting/pdf/report.py:204
 msgid "Lab records count"
@@ -1136,7 +1137,7 @@ msgstr "가장 최근 기록"
 
 #: src/health_data_parser/reporting/pdf/report.py:210
 msgid "Report assembled"
-msgstr "보고서가 조립되었습니다"
+msgstr "보고서가 생성되었습니다"
 
 #: src/health_data_parser/reporting/pdf/report.py:225
 msgid "Summary of Vitals"

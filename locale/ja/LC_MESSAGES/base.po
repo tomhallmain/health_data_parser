@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-10-01 07:53-0400\n"
+"PO-Revision-Date: 2026-12-30 18:58-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ja Team <<EMAIL>>\n"
 "Language: ja\n"
@@ -131,7 +131,8 @@ msgid ""
 "    -v, --verbose\n"
 "        Run in verbose mode\n"
 msgstr ""
-" 使用方法:\n"
+"\n"
+"使用方法:\n"
 "\n"
 "   $ health-data-parser-reports path/to/observation_data.csv [options]\n"
 "\n"
@@ -141,7 +142,7 @@ msgstr ""
 "        このヘルプテキストを表示します\n"
 "\n"
 "    -v, --verbose\n"
-"        冗長モードで実行します "
+"        冗長モードで実行します\n"
 
 #: src/health_data_parser/cli/parse.py:17
 msgid ""
@@ -437,12 +438,12 @@ msgstr "最新"
 #: src/health_data_parser/gui/models.py:95
 #: src/health_data_parser/reporting/pdf/report.py:233
 msgid "Min"
-msgstr "分"
+msgstr "最小値"
 
 #: src/health_data_parser/gui/models.py:95
 #: src/health_data_parser/reporting/pdf/report.py:232
 msgid "Max"
-msgstr "マックス"
+msgstr "最大値"
 
 #: src/health_data_parser/gui/models.py:96
 #: src/health_data_parser/reporting/pdf/report.py:233
@@ -620,7 +621,7 @@ msgstr "追加の観察："
 
 #: src/health_data_parser/gui/run_panel.py:104
 msgid "Options"
-msgstr "オプションズ"
+msgstr "オプション"
 
 #: src/health_data_parser/gui/run_panel.py:106
 msgid "Start year:"
@@ -940,7 +941,7 @@ msgstr "高さ"
 
 #: src/health_data_parser/model/vitals.py:18
 msgid "Weight"
-msgstr "重量"
+msgstr "体重"
 
 #: src/health_data_parser/model/vitals.py:19
 msgid "BMI"
@@ -981,11 +982,11 @@ msgstr "SpO2"
 #: src/health_data_parser/model/vitals.py:28
 #: src/health_data_parser/reporting/charts/vitals.py:225
 msgid "Apple stand minutes"
-msgstr "Appleスタンドの議事録"
+msgstr "Appleのスタンディング分"
 
 #: src/health_data_parser/model/vitals.py:29
 msgid "Steps"
-msgstr "手順"
+msgstr "歩数"
 
 #: src/health_data_parser/reporting/outputs.py:35
 msgid "Laboratory Abnormal Results from Apple Health Data by Code"
@@ -1075,7 +1076,7 @@ msgstr "日別平均心拍数、歩数、立位時間"
 
 #: src/health_data_parser/reporting/charts/vitals.py:224
 msgid "Apple steps"
-msgstr "Appleの手順"
+msgstr "Appleの歩数"
 
 #: src/health_data_parser/reporting/charts/vitals.py:226
 msgid "BPM / stand min"
@@ -1118,7 +1119,7 @@ msgstr "年齢"
 
 #: src/health_data_parser/reporting/pdf/report.py:200
 msgid "Sex"
-msgstr "セックス"
+msgstr "性別"
 
 #: src/health_data_parser/reporting/pdf/report.py:204
 msgid "Lab records count"

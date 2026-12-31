@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-10-01 07:53-0400\n"
+"PO-Revision-Date: 2026-12-30 18:58-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ru Team <<EMAIL>>\n"
 "Language: ru\n"
@@ -135,7 +135,8 @@ msgid ""
 "    -v, --verbose\n"
 "        Run in verbose mode\n"
 msgstr ""
-" Использование:\n"
+"\n"
+"Использование:\n"
 "\n"
 "   $ health-data-parser-reports path/to/observation_data.csv [options]\n"
 "\n"
@@ -145,7 +146,7 @@ msgstr ""
 "        Вывести эту справку\n"
 "\n"
 "    -v, --verbose\n"
-"        Запуск в подробном режиме "
+"        Запуск в подробном режиме\n"
 
 #: src/health_data_parser/cli/parse.py:17
 msgid ""
@@ -957,7 +958,7 @@ msgstr "Высокий в диапазоне"
 #: tests/test_pipeline.py:121 tests/test_pipeline.py:129
 #: tests/test_pipeline.py:170
 msgid "HIGH OUT OF RANGE"
-msgstr "Слишком высокий (вне диапазона)"
+msgstr "ВЫСОКО ВНЕ ДИАПАЗОНА"
 
 #: src/health_data_parser/model/vitals.py:17
 msgid "Height"
@@ -1006,7 +1007,7 @@ msgstr "SpO2"
 #: src/health_data_parser/model/vitals.py:28
 #: src/health_data_parser/reporting/charts/vitals.py:225
 msgid "Apple stand minutes"
-msgstr "Минуты стенда Apple"
+msgstr "Минуты стояния Apple"
 
 #: src/health_data_parser/model/vitals.py:29
 msgid "Steps"
@@ -1066,7 +1067,7 @@ msgstr "Произошла ошибка при записи данных наб�
 
 #: src/health_data_parser/reporting/charts/symptoms.py:138
 msgid "PRIMARY CAUSE / STIMULANT"
-msgstr "ПРОИЗВОДНАЯ ПРИЧИНА / СТИМУЛЯТОР"
+msgstr "ОСНОВНАЯ ПРИЧИНА / СТИМУЛЯТОР"
 
 #: src/health_data_parser/reporting/charts/symptoms.py:141
 msgid "MEDICATION / TREATMENT"
@@ -1146,7 +1147,7 @@ msgstr "Возраст"
 
 #: src/health_data_parser/reporting/pdf/report.py:200
 msgid "Sex"
-msgstr "Секс"
+msgstr "Пол"
 
 #: src/health_data_parser/reporting/pdf/report.py:204
 msgid "Lab records count"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-10-01 07:53-0400\n"
+"PO-Revision-Date: 2026-12-30 18:58-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: zh Team <<EMAIL>>\n"
 "Language: zh\n"
@@ -129,7 +129,8 @@ msgid ""
 "    -v, --verbose\n"
 "        Run in verbose mode\n"
 msgstr ""
-" 用法:\n"
+"\n"
+"用法:\n"
 "\n"
 "   $ health-data-parser-reports path/to/observation_data.csv [options]\n"
 "\n"
@@ -139,7 +140,7 @@ msgstr ""
 "        打印此帮助文本\n"
 "\n"
 "    -v, --verbose\n"
-"        以详细模式运行 "
+"        以详细模式运行\n"
 
 #: src/health_data_parser/cli/parse.py:17
 msgid ""
@@ -435,12 +436,12 @@ msgstr "最新"
 #: src/health_data_parser/gui/models.py:95
 #: src/health_data_parser/reporting/pdf/report.py:233
 msgid "Min"
-msgstr "分"
+msgstr "最小值"
 
 #: src/health_data_parser/gui/models.py:95
 #: src/health_data_parser/reporting/pdf/report.py:232
 msgid "Max"
-msgstr "马克斯"
+msgstr "最大值"
 
 #: src/health_data_parser/gui/models.py:96
 #: src/health_data_parser/reporting/pdf/report.py:233
@@ -651,7 +652,7 @@ msgstr "逗号分隔"
 
 #: src/health_data_parser/gui/symptoms.py:43
 msgid "Name:"
-msgstr "姓名："
+msgstr "名称："
 
 #: src/health_data_parser/gui/symptoms.py:44
 msgid "Start date:"
@@ -934,11 +935,11 @@ msgstr "高 超出范围"
 
 #: src/health_data_parser/model/vitals.py:17
 msgid "Height"
-msgstr "高度"
+msgstr "身高"
 
 #: src/health_data_parser/model/vitals.py:18
 msgid "Weight"
-msgstr "重量"
+msgstr "体重"
 
 #: src/health_data_parser/model/vitals.py:19
 msgid "BMI"
@@ -979,11 +980,11 @@ msgstr "SpO2"
 #: src/health_data_parser/model/vitals.py:28
 #: src/health_data_parser/reporting/charts/vitals.py:225
 msgid "Apple stand minutes"
-msgstr "Apple 展位纪要"
+msgstr "Apple 站立分钟"
 
 #: src/health_data_parser/model/vitals.py:29
 msgid "Steps"
-msgstr "步骤"
+msgstr "步数"
 
 #: src/health_data_parser/reporting/outputs.py:35
 msgid "Laboratory Abnormal Results from Apple Health Data by Code"
@@ -1026,11 +1027,11 @@ msgstr "{0} 结果"
 
 #: src/health_data_parser/reporting/outputs.py:145
 msgid "An error occurred in writing observations data to CSV."
-msgstr "写入观察数据到 CSV 时发生错误。"
+msgstr "将观察数据写入 CSV 时发生错误。"
 
 #: src/health_data_parser/reporting/outputs.py:159
 msgid "An error occurred in writing observations data to JSON: {0}"
-msgstr "写入观察数据到JSON时发生错误: {0}"
+msgstr "将观察数据写入 JSON 时发生错误: {0}"
 
 #: src/health_data_parser/reporting/outputs.py:171
 msgid "An error occurred in writing observations data to PDF report: {0}"
@@ -1073,7 +1074,7 @@ msgstr "每日平均心率、步数和站立分钟"
 
 #: src/health_data_parser/reporting/charts/vitals.py:224
 msgid "Apple steps"
-msgstr "Apple 步骤"
+msgstr "Apple 步数"
 
 #: src/health_data_parser/reporting/charts/vitals.py:226
 msgid "BPM / stand min"
@@ -1132,7 +1133,7 @@ msgstr "最新记录"
 
 #: src/health_data_parser/reporting/pdf/report.py:210
 msgid "Report assembled"
-msgstr "报告已组装"
+msgstr "报告已生成"
 
 #: src/health_data_parser/reporting/pdf/report.py:225
 msgid "Summary of Vitals"
@@ -1273,7 +1274,7 @@ msgstr "脉搏平均："
 
 #: src/health_data_parser/reporting/pdf/report.py:481
 msgid "Pulse standard deviation:"
-msgstr "脉冲标准差:"
+msgstr "脉搏标准差："
 
 #: src/health_data_parser/reporting/pdf/report.py:487
 #: tests/reporting/test_pdf_report_sections.py:52
