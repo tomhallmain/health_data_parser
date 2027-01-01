@@ -67,9 +67,10 @@ def main(argv=None):
 
     if succeeded:
         if verbose:
-            logger.info("All requested diagnostic report files generated.")
+            logger.info(_("All requested diagnostic report files generated."))
     else:
-        logger.error("An error occurred in writing custom observations data to Diagnostic Report format JSON.")
+        logger.error(_("An error occurred in writing custom observations data to Diagnostic Report "
+                       "format JSON."))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,9 @@ from datetime import datetime
 import xml.etree.ElementTree as ET
 
 from health_data_parser.errors import HealthDataParseError
-from health_data_parser.model.units import HeightUnit, WeightUnit, TemperatureUnit, convert, get_age
+from health_data_parser.model.units import (
+    HeightUnit, WeightUnit, TemperatureUnit, VitalSignCategory, convert, get_age)
+from health_data_parser.model.vitals import vital_label
 from health_data_parser.utils.translations import _
 from health_data_parser.utils.logger import setup_logger
 
@@ -26,7 +28,7 @@ class AppleHealthXMLParser:
         self.start_year = options.start_year
 
     def parse(self, export_xml_file_path):
-        logger.info("Parsing XML...")
+        logger.info(_("Parsing XML..."))
         try:
             root = ET.parse(export_xml_file_path).getroot()
             self._parse_subject(root.find("Me").attrib)
@@ -34,7 +36,7 @@ class AppleHealthXMLParser:
             heart_rate_count = self._parse_records(root)
         except Exception as e:
             if self.verbose:
-                logger.error(f"Error details: {e}")
+                logger.error(_("Error details: {0}").format(e))
             raise HealthDataParseError(
                 _("An exception occurred in parsing XML export files: {0}").format(e)) from e
 
@@ -45,7 +47,8 @@ class AppleHealthXMLParser:
             for series in [vitals.blood_pressure, vitals.pulse, vitals.height, vitals.weight,
                            vitals.hrv, vitals.spo2, vitals.stand, vitals.steps, vitals.temperature]:
                 if series.count > 0:
-                    logger.info(f"Found {series.count} {series.name} observations in XML data.")
+                    logger.info(_("Found {0} observations in XML data for: {1}")
+                                .format(series.count, vital_label(series.name)))
 
     def _parse_subject(self, me):
         if "birthDate" not in self.subject:
@@ -66,7 +69,7 @@ class AppleHealthXMLParser:
             time = datetime.strptime(element.attrib["startDate"], self.datetime_format)
         except Exception:
             if self.verbose:
-                logger.error("Exception on constructing date from XML observation")
+                logger.error(_("Exception on constructing date from XML observation"))
             return None
         if self.start_year is not None and self.start_year > time.year:
             return None
@@ -89,7 +92,8 @@ class AppleHealthXMLParser:
                     diastolic = int(rec.attrib["value"])
             if systolic is None or diastolic is None:
                 if self.verbose:
-                    logger.warning("Missing systolic or diastolic for blood pressure observation in XML data")
+                    logger.warning(_("Missing systolic or diastolic for blood pressure observation in "
+                                     "XML data"))
                 continue
             self.vital_signs.note_xml_date(time)
             self.vital_signs.blood_pressure.add(time, systolic, diastolic)
@@ -113,11 +117,11 @@ class AppleHealthXMLParser:
                 continue
 
             if rec_type == _TYPE_PREFIX + "Height":
-                value = self._converted(rec, value, "height", lambda unit: convert(
+                value = self._converted(rec, value, VitalSignCategory.HEIGHT, lambda unit: convert(
                     self.normal_height_unit, HeightUnit.from_value(unit), value))
                 series = vitals.height
             elif rec_type == _TYPE_PREFIX + "BodyMass":
-                value = self._converted(rec, value, "weight", lambda unit: convert(
+                value = self._converted(rec, value, VitalSignCategory.WEIGHT, lambda unit: convert(
                     self.normal_weight_unit, WeightUnit.from_value(unit), value))
                 series = vitals.weight
             elif rec_type == _TYPE_PREFIX + "HeartRate":
@@ -142,7 +146,7 @@ class AppleHealthXMLParser:
             elif rec_type == _TYPE_PREFIX + "BodyTemperature":
                 # Without a unit, assume Fahrenheit for values too high to be Celsius
                 value = self._converted(
-                    rec, value, "temperature",
+                    rec, value, VitalSignCategory.TEMPERATURE,
                     lambda unit: TemperatureUnit.from_value(unit).convertTo(
                         self.normal_temperature_unit, value),
                     default_unit="F" if value > 45 else "C")
@@ -156,7 +160,7 @@ class AppleHealthXMLParser:
             series.add(time, value)
         return heart_rate_count
 
-    def _converted(self, rec, value, kind, convert_from, default_unit=None):
+    def _converted(self, rec, value, category, convert_from, default_unit=None):
         """`value` converted from the record's unit to the normal unit, or None
         when the record has no unit (and there's no default) or it can't be
         converted."""
@@ -167,8 +171,8 @@ class AppleHealthXMLParser:
             return convert_from(unit)
         except Exception as e:
             if self.verbose:
-                logger.error(f"Error converting {kind} unit: {e}")
-                logger.error(f"Unit: {unit}")
+                logger.error(_("Error converting unit \"{0}\" for {1}: {2}")
+                             .format(unit, vital_label(category.value), e))
             return None
 
     def _motion(self, rec):

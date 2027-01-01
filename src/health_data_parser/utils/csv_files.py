@@ -1,6 +1,8 @@
 import csv
 import locale
 
+from health_data_parser.utils.translations import _
+
 
 def read_csv_rows(path):
     """All rows of a CSV file, header included.
@@ -15,4 +17,4 @@ def read_csv_rows(path):
                 return list(csv.reader(f))
         except UnicodeDecodeError:
             continue
-    raise ValueError(f"{path} is neither UTF-8 nor in the platform encoding")
+    raise ValueError(_("{0} is neither UTF-8 nor in the platform encoding").format(path))

@@ -5,6 +5,7 @@ import pytest
 
 from health_data_parser.ingest.fhir_json import ClinicalRecordsParser
 from health_data_parser.model.units import VitalSignCategory
+from health_data_parser.utils.translations import _
 
 GLUCOSE_ID = "http://loinc.org2345-7"
 
@@ -155,5 +156,5 @@ class TestParse:
 
         with caplog.at_level(logging.ERROR):
             assert parse(json_parser_args).observations == {}
-        assert any("Error processing observation Observation-1.json" in r.getMessage()
-                   for r in caplog.records)
+        prefix = _("Error processing observation {0}: {1}").format("Observation-1.json", "")
+        assert any(r.getMessage().startswith(prefix) for r in caplog.records)

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-12-30 18:58-0500\n"
+"PO-Revision-Date: 2027-01-01 16:11-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ja Team <<EMAIL>>\n"
 "Language: ja\n"
@@ -142,7 +142,7 @@ msgstr ""
 "        このヘルプテキストを表示します\n"
 "\n"
 "    -v, --verbose\n"
-"        冗長モードで実行します\n"
+"        詳細ログモードで実行します\n"
 
 #: src/health_data_parser/cli/parse.py:17
 msgid ""
@@ -300,7 +300,7 @@ msgstr "出力ファイルとPDFを書き込み中..."
 
 #: src/health_data_parser/gui/main_window.py:63
 msgid "Apple Health Data Parser"
-msgstr "Apple 健康データパーサー"
+msgstr "Apple 健康データ解析ツール"
 
 #: src/health_data_parser/gui/main_window.py:79
 msgid "Generate Report"
@@ -878,7 +878,7 @@ msgstr "例: 慢性"
 msgid "Unexpected error: {0}"
 msgstr "予期しないエラー: {0}"
 
-#: src/health_data_parser/ingest/apple_xml.py:39
+#: src/health_data_parser/ingest/apple_xml.py:41
 #: tests/ingest/test_apple_xml.py:168
 msgid "An exception occurred in parsing XML export files: {0}"
 msgstr "XMLエクスポートファイルの解析中に例外が発生しました: {0}"
@@ -898,8 +898,8 @@ msgstr "カスタム観測結果CSVファイル「{0}」は無効です。"
 msgid "Invalid CSV format. Expected columns: {0}"
 msgstr "CSV形式が無効です。期待される列: {0}"
 
-#: src/health_data_parser/model/food.py:130
-#: src/health_data_parser/model/food.py:140 tests/model/test_custom_data.py:52
+#: src/health_data_parser/model/food.py:133
+#: src/health_data_parser/model/food.py:143 tests/model/test_custom_data.py:52
 msgid "{0} ({1} records)"
 msgstr "{0} ({1} 件のレコード)"
 
@@ -1009,33 +1009,33 @@ msgstr "{0}: {1} - 観測された {2}"
 msgid "Laboratory Abnormal Results by Interpretation from Apple Health Data"
 msgstr "Apple Health データからの検査異常結果（解釈別）"
 
-#: src/health_data_parser/reporting/outputs.py:95
+#: src/health_data_parser/reporting/outputs.py:96
 msgid "Laboratory Abnormal Results from Apple Health Data"
 msgstr "Apple Healthデータからの検査異常結果"
 
-#: src/health_data_parser/reporting/outputs.py:119
+#: src/health_data_parser/reporting/outputs.py:120
 msgid "Laboratory Observations from Apple Health Data"
 msgstr "Apple Healthデータからの検査結果"
 
-#: src/health_data_parser/reporting/outputs.py:122 tests/test_pipeline.py:147
+#: src/health_data_parser/reporting/outputs.py:123 tests/test_pipeline.py:147
 #: tests/test_pipeline.py:148
 msgid "{0} range"
 msgstr "{0}範囲"
 
-#: src/health_data_parser/reporting/outputs.py:123 tests/test_pipeline.py:147
+#: src/health_data_parser/reporting/outputs.py:124 tests/test_pipeline.py:147
 #: tests/test_pipeline.py:148
 msgid "{0} result"
 msgstr "{0} 結果"
 
-#: src/health_data_parser/reporting/outputs.py:145
+#: src/health_data_parser/reporting/outputs.py:146
 msgid "An error occurred in writing observations data to CSV."
 msgstr "観測データをCSVに書き込む際にエラーが発生しました。"
 
-#: src/health_data_parser/reporting/outputs.py:159
+#: src/health_data_parser/reporting/outputs.py:160
 msgid "An error occurred in writing observations data to JSON: {0}"
 msgstr "観測データをJSONに書き込む際にエラーが発生しました: {0}"
 
-#: src/health_data_parser/reporting/outputs.py:171
+#: src/health_data_parser/reporting/outputs.py:172
 msgid "An error occurred in writing observations data to PDF report: {0}"
 msgstr "観測データをPDFレポートに書き込む際にエラーが発生しました: {0}"
 
@@ -1054,7 +1054,7 @@ msgstr "24時間の平均心拍数（± 1 標準偏差）"
 #: src/health_data_parser/reporting/charts/vitals.py:195
 #: src/health_data_parser/reporting/charts/vitals.py:223
 msgid "BPM"
-msgstr "BPM"
+msgstr "回/分"
 
 #: src/health_data_parser/reporting/charts/vitals.py:196
 #: src/health_data_parser/reporting/charts/vitals.py:198
@@ -1080,7 +1080,7 @@ msgstr "Appleの歩数"
 
 #: src/health_data_parser/reporting/charts/vitals.py:226
 msgid "BPM / stand min"
-msgstr "BPM / 待機分"
+msgstr "回/分 / Stand 分"
 
 #: src/health_data_parser/reporting/charts/vitals.py:227
 msgid "Days"
@@ -1206,7 +1206,7 @@ msgstr "コード別異常結果の詳細"
 #: tests/reporting/test_pdf_report_sections.py:101
 #: tests/reporting/test_pdf_report_sections.py:115
 #: tests/reporting/test_pdf_report_sections.py:136
-#: tests/utils/test_translations.py:79 tests/utils/test_translations.py:88
+#: tests/utils/test_translations.py:80 tests/utils/test_translations.py:89
 msgid "All Lab Observations"
 msgstr "すべてのラボ観察"
 
@@ -1313,7 +1313,7 @@ msgstr ""
 msgid ""
 "\"Pulse spikes\" are instances where there is an increase of pulse by at "
 "least 40 BPM during 5 or fewer minutes."
-msgstr "\"パルススパイク\"は、5分以内に脈拍が40 BPM以上上昇するケースです。"
+msgstr "\"パルススパイク\"は、5分以内に脈拍が40 回/分以上上昇するケースです。"
 
 #: src/health_data_parser/reporting/pdf/report.py:517
 msgid "Dates recorded:"
@@ -1340,7 +1340,7 @@ msgstr ""
 
 #: src/health_data_parser/reporting/pdf/report.py:547
 msgid "Total food records:"
-msgstr "食品記録の合計："
+msgstr "食事記録の合計："
 
 #: src/health_data_parser/reporting/pdf/report.py:549
 msgid "Earliest food record:"
@@ -1382,6 +1382,332 @@ msgstr "警告:"
 msgid "High"
 msgstr "ハイ"
 
-#: tests/utils/test_translations.py:73
+#: tests/utils/test_translations.py:74
 msgid "Some text that has no translation"
 msgstr "翻訳がないテキスト"
+
+#: src/health_data_parser/pipeline.py:118
+msgid "Error processing food data: {0}"
+msgstr "食品データの処理中にエラーが発生しました: {0}"
+
+#: src/health_data_parser/pipeline.py:130
+msgid "Error processing symptom data: {0}"
+msgstr "症状データの処理中にエラーが発生しました: {0}"
+
+#: src/health_data_parser/pipeline.py:138
+msgid "Skipping all data present not in clinical-records folder."
+msgstr "clinical-records フォルダー内に存在しないデータはすべてスキップします。"
+
+#: src/health_data_parser/pipeline.py:142
+msgid "export.xml not found in export directory."
+msgstr "エクスポートディレクトリに export.xml が見つかりません。"
+
+#: src/health_data_parser/pipeline.py:158
+msgid "Error creating wearable vitals graph: {0}"
+msgstr "ウェアラブルのバイタルグラフの作成に失敗しました: {0}"
+
+#: src/health_data_parser/pipeline.py:162
+msgid "Failed to generate pulse statistics graph, skipping print."
+msgstr "パルス統計グラフの生成に失敗したため、印刷をスキップします。"
+
+#: src/health_data_parser/pipeline.py:166
+msgid "Processing complete, writing data to files..."
+msgstr "処理完了、データをファイルに書き込み中..."
+
+#: src/health_data_parser/pipeline.py:172
+#: src/health_data_parser/reporting/outputs.py:175
+msgid ""
+"The compiled information includes some custom data not exported from Apple "
+"Health:"
+msgstr "まとめられた情報には、Apple Health からエクスポートされていないカスタムデータが含まれています："
+
+#: src/health_data_parser/analysis/abnormal.py:27
+msgid ""
+"Found missing reference range for code {0} on {1} - attempting to apply "
+"range from other results"
+msgstr "コード{0}の{1}で欠落した参照範囲が見つかりました - 他の結果から範囲を適用 attempting しています"
+
+#: src/health_data_parser/analysis/vitals.py:21
+msgid "Compiling vital signs data from clinical records if present..."
+msgstr "臨床記録がある場合はバイタルサインデータをまとめています..."
+
+#: src/health_data_parser/analysis/vitals.py:30
+msgid "Error processing vital signs data: {0}"
+msgstr "バイタルサインのデータの処理でエラーが発生しました: {0}"
+
+#: src/health_data_parser/analysis/vitals.py:50
+msgid ""
+"Skipping {0} observation on date {1} because its value or unit is missing"
+msgstr "{1} の {0} 件の観測は、値またはユニットが不足しているためスキップします"
+
+#: src/health_data_parser/analysis/vitals.py:86
+msgid ""
+"Readings for {0} mix timezone-aware and naive times and could not be sorted;"
+" vital signs output that relies on their order may be wrong."
+msgstr ""
+"{0} "
+"の測定値にタイムゾーン付きの時刻とタイムゾーンなしの時刻が混在しており、並べ替えできませんでした。その順序に依存するバイタルサインの出力は誤っている可能性があります。"
+
+#: src/health_data_parser/analysis/vitals.py:92
+msgid "Found {0} observations for vital sign: {1}"
+msgstr "バイタルサイン {1} について {0} 件の観測が見つかりました"
+
+#: src/health_data_parser/cli/diagnostic_reports.py:70
+msgid "All requested diagnostic report files generated."
+msgstr "要求された診断レポートファイルをすべて生成しました。"
+
+#: src/health_data_parser/cli/diagnostic_reports.py:72
+msgid ""
+"An error occurred in writing custom observations data to Diagnostic Report "
+"format JSON."
+msgstr "カスタム観測データを診断レポート形式のJSONに書き込む際にエラーが発生しました。"
+
+#: src/health_data_parser/gui/symptoms.py:262
+msgid "Error loading symptom in row {0}: {1}"
+msgstr "行 {0} の症状の読み込みエラー: {1}"
+
+#: src/health_data_parser/gui/symptoms.py:322
+msgid "Error in row {0}: {1}"
+msgstr "{0} 行目のエラー: {1}"
+
+#: src/health_data_parser/ingest/apple_xml.py:31
+msgid "Parsing XML..."
+msgstr "XML を解析中..."
+
+#: src/health_data_parser/ingest/apple_xml.py:39
+msgid "Error details: {0}"
+msgstr "エラーの詳細: {0}"
+
+#: src/health_data_parser/ingest/apple_xml.py:50
+msgid "Found {0} observations in XML data for: {1}"
+msgstr "{1} の XML データで {0} 件の観測が見つかりました"
+
+#: src/health_data_parser/ingest/apple_xml.py:72
+msgid "Exception on constructing date from XML observation"
+msgstr "XML 観測から日付を構築する際の例外"
+
+#: src/health_data_parser/ingest/apple_xml.py:95
+msgid ""
+"Missing systolic or diastolic for blood pressure observation in XML data"
+msgstr "XML データの血圧観測に収縮期血圧または拡張期血圧がありません"
+
+#: src/health_data_parser/ingest/apple_xml.py:174
+msgid "Error converting unit \"{0}\" for {1}: {2}"
+msgstr "{1} のユニット \"{0}\" の変換エラー: {2}"
+
+#: src/health_data_parser/ingest/custom_observations.py:117
+msgid "Removing previous version of custom DiagnosticReport: {0}"
+msgstr "カスタム DiagnosticReport の前のバージョンを削除しています: {0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:133
+msgid "Saved file: {0}"
+msgstr "ファイルを保存しました: {0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:145
+msgid "No reports were saved."
+msgstr "レポートは保存されませんでした。"
+
+#: src/health_data_parser/ingest/custom_observations.py:210
+#: src/health_data_parser/ingest/custom_observations.py:236
+msgid "No observations data found in {0}"
+msgstr "{0} で観測データが見つかりませんでした"
+
+#: src/health_data_parser/ingest/custom_observations.py:216
+msgid "Custom observations data \"{0}\" can't be used: {1}"
+msgstr "カスタム観測データ「{0}」は使用できません：{1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:68
+msgid "Observation value not found"
+msgstr "観測値が見つかりません"
+
+#: src/health_data_parser/ingest/fhir_json.py:73
+msgid "Observation year is before start year"
+msgstr "観測年が開始年より前です"
+
+#: src/health_data_parser/ingest/fhir_json.py:77
+msgid "Skipping observation for code {0}"
+msgstr "コード {0} の観測をスキップします"
+
+#: src/health_data_parser/ingest/fhir_json.py:80
+msgid "Datecode {0} for code {1} already recorded"
+msgstr "コード {1} の日付コード {0} は既に記録されています"
+
+#: src/health_data_parser/ingest/fhir_json.py:148
+msgid ""
+"Systolic or Diastolic value not found for assumed blood pressure "
+"observation."
+msgstr "仮定された血圧観測の収縮期値または拡張期値が見つかりませんでした。"
+
+#: src/health_data_parser/ingest/fhir_json.py:157
+msgid ""
+"Skipping observation with unparseable value for [date / code] {0} / {1}"
+msgstr "解析できない値のため、[日付 / コード] {0} / {1} の観測をスキップしました"
+
+#: src/health_data_parser/ingest/fhir_json.py:168
+msgid ""
+"Skipping observation with excessively long value for [date / code] {0} / {1}"
+msgstr "[日付 / コード] {0} / {1} の値が過度に長いため、観測をスキップします"
+
+#: src/health_data_parser/ingest/fhir_json.py:191
+msgid "Parsing clinical-records JSON..."
+msgstr "臨床記録の JSON を解析中..."
+
+#: src/health_data_parser/ingest/fhir_json.py:210
+msgid "Skipping {0}: superseded by extra observations data"
+msgstr "{0} をスキップします：余分な観測データにより置き換えられました"
+
+#: src/health_data_parser/ingest/fhir_json.py:239
+msgid "Identified subject: {0}"
+msgstr "特定された対象者: {0}"
+
+#: src/health_data_parser/ingest/fhir_json.py:246
+#: tests/ingest/test_fhir_json.py:159
+msgid "Error processing observation {0}: {1}"
+msgstr "観測 {0} の処理中にエラーが発生しました: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:264
+msgid "Skipped observation {0}: {1}"
+msgstr "スキップした観測 {0}：{1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:268
+#: src/health_data_parser/ingest/fhir_json.py:284
+msgid "Skipping observation on date {0}"
+msgstr "{0} の観測をスキップします"
+
+#: src/health_data_parser/ingest/fhir_json.py:272
+msgid "Observation recorded for {0} on {1}"
+msgstr "{0} に対する {1} の観測を記録しました"
+
+#: src/health_data_parser/ingest/fhir_json.py:280
+msgid "Skipped vital sign observation {0}: {1}"
+msgstr "バイタルサインの観察 {0} をスキップしました：{1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:293
+msgid "Vital sign observation category not identified: {0} / {1}"
+msgstr "バイタルサインの観測カテゴリを特定できません：{0} / {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:299
+msgid "Vital sign observation recorded for {0} on {1}"
+msgstr "{0} の {1} のバイタルサイン観察を記録しました"
+
+#: src/health_data_parser/model/food.py:32
+msgid "Using food data file: {0}"
+msgstr "食品データファイルを使用しています: {0}"
+
+#: src/health_data_parser/model/food.py:34
+msgid "Food data CSV file {0} is invalid, skipping food analysis."
+msgstr "食品データCSVファイル{0}は無効です。食品分析をスキップします。"
+
+#: src/health_data_parser/model/food.py:98
+msgid "Error collecting date from food data record for {0}"
+msgstr "{0}の食事記録から日付を取得する際にエラーが発生しました"
+
+#: src/health_data_parser/model/food.py:103
+msgid "Error collecting date and time from food data record for {0}"
+msgstr "{0}の食事記録から日付と時刻を取得する際にエラーが発生しました"
+
+#: src/health_data_parser/model/food.py:111
+msgid ""
+"Failed to parse food data CSV file {0}, ensure the file is consistent with "
+"sample - skipping food analysis."
+msgstr ""
+"食品データCSVファイル {0} の解析に失敗しました。ファイルがサンプルと一致しているか確認してください - 食品データ分析をスキップします。"
+
+#: src/health_data_parser/model/symptom.py:127
+msgid "Using symptom data file: {0}"
+msgstr "症状データファイルを使用しています: {0}"
+
+#: src/health_data_parser/model/symptom.py:129
+msgid "Symptom data CSV file {0} is invalid, skipping symptom analysis."
+msgstr "症状データ CSV ファイル {0} が無効なため、症状分析をスキップします。"
+
+#: src/health_data_parser/model/symptom.py:138
+msgid ""
+"Failed to parse symptom data CSV file {0}, ensure the file is consistent "
+"with sample - skipping symptom reporting."
+msgstr ""
+"症状データCSVファイル {0} の解析に失敗しました。ファイルがサンプルと一致しているか確認してください - 症状レポートをスキップします。"
+
+#: src/health_data_parser/model/symptom.py:144
+msgid "Symptom row {0}: {1}"
+msgstr "症状 {0} 行目: {1}"
+
+#: src/health_data_parser/model/symptom.py:162
+msgid ""
+"Some symptom records were invalid and could not be processed - ensure file "
+"is consistent with sample."
+msgstr "一部の症状記録が無効のため処理できませんでした - ファイルがサンプルと一致していることを確認してください。"
+
+#: src/health_data_parser/model/units.py:126
+msgid "Calculated BMI {0} ({1} kg / {2} m^2)"
+msgstr "算出された BMI {0} ({1} kg / {2} m^2)"
+
+#: src/health_data_parser/reporting/outputs.py:31
+#: src/health_data_parser/reporting/outputs.py:90
+msgid "No abnormal results found from current data"
+msgstr "現在のデータで異常な結果は見つかりませんでした"
+
+#: src/health_data_parser/reporting/outputs.py:57
+#: src/health_data_parser/reporting/outputs.py:108
+msgid "Abnormal laboratory results data from Apple Health saved to {0}"
+msgstr "Apple Healthの検査異常結果データを{0}に保存しました"
+
+#: src/health_data_parser/reporting/outputs.py:59
+#: src/health_data_parser/reporting/outputs.py:83
+msgid "An error occurred in writing abnormal results data."
+msgstr "異常な結果のデータを書き込む際にエラーが発生しました。"
+
+#: src/health_data_parser/reporting/outputs.py:80
+msgid ""
+"Abnormal laboratory results data from Apple Health sorted by interpretation "
+"saved to {0}"
+msgstr "Apple Health の検査異常結果データ（解釈別）を {0} に保存しました"
+
+#: src/health_data_parser/reporting/outputs.py:110
+msgid "An error occurred in writing abnormal results data to CSV."
+msgstr "異常な結果データをCSVに書き込む際にエラーが発生しました。"
+
+#: src/health_data_parser/reporting/outputs.py:142
+#: src/health_data_parser/reporting/outputs.py:156
+msgid "Laboratory records data from Apple Health saved to {0}"
+msgstr "Apple Health の検査記録データを {0} に保存しました"
+
+#: src/health_data_parser/reporting/outputs.py:168
+msgid "Results report saved to {0}"
+msgstr "結果レポートを {0} に保存しました"
+
+#: src/health_data_parser/reporting/pdf/fonts.py:33
+msgid "Report fonts {0} not available ({1}); using Helvetica."
+msgstr "レポートフォント {0} が利用できません ({1})。Helvetica を使用します。"
+
+#: src/health_data_parser/reporting/pdf/report.py:181
+msgid "Creating report cover page..."
+msgstr "レポートの表紙を作成しています..."
+
+#: src/health_data_parser/reporting/pdf/report.py:314
+msgid "Adding symptoms report..."
+msgstr "症状をレポートに追加しています..."
+
+#: src/health_data_parser/reporting/pdf/report.py:330
+msgid "Writing abnormal results summary and detail tables..."
+msgstr "異常結果の概要テーブルと詳細テーブルを書き込んでいます..."
+
+#: src/health_data_parser/reporting/pdf/report.py:372
+msgid "Writing all observations detail tables..."
+msgstr "すべての観測詳細テーブルを書き込んでいます..."
+
+#: src/health_data_parser/reporting/pdf/report.py:467
+msgid "Adding pulse stats graphs sections..."
+msgstr "パルス統計グラフのセクションを追加しています..."
+
+#: src/health_data_parser/reporting/pdf/report.py:539
+msgid "Adding food data report..."
+msgstr "食品データレポートを追加しています..."
+
+#: src/health_data_parser/utils/csv_files.py:20
+msgid "{0} is neither UTF-8 nor in the platform encoding"
+msgstr "{0} は UTF-8 でもプラットフォームのエンコーディングでもありません"
+
+#: src/health_data_parser/utils/translations.py:42
+msgid "Switched locale to: {0}"
+msgstr "ロケールを {0} に変更しました"

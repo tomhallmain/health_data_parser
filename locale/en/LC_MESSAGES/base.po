@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:22-0400\n"
-"PO-Revision-Date: 2026-10-01 07:22-0400\n"
+"PO-Revision-Date: 2027-01-01 14:09-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: en Team <<EMAIL>>\n"
 "Language: en\n"
@@ -894,7 +894,7 @@ msgstr "e.g. Chronic"
 msgid "Unexpected error: {0}"
 msgstr "Unexpected error: {0}"
 
-#: src/health_data_parser/ingest/apple_xml.py:39
+#: src/health_data_parser/ingest/apple_xml.py:41
 #: tests/ingest/test_apple_xml.py:168
 msgid "An exception occurred in parsing XML export files: {0}"
 msgstr "An exception occurred in parsing XML export files: {0}"
@@ -914,8 +914,8 @@ msgstr "Custom observation results CSV file \"{0}\" is invalid."
 msgid "Invalid CSV format. Expected columns: {0}"
 msgstr "Invalid CSV format. Expected columns: {0}"
 
-#: src/health_data_parser/model/food.py:130
-#: src/health_data_parser/model/food.py:140 tests/model/test_custom_data.py:52
+#: src/health_data_parser/model/food.py:133
+#: src/health_data_parser/model/food.py:143 tests/model/test_custom_data.py:52
 msgid "{0} ({1} records)"
 msgstr "{0} ({1} records)"
 
@@ -1025,33 +1025,33 @@ msgstr "{0}: {1} - observed {2}"
 msgid "Laboratory Abnormal Results by Interpretation from Apple Health Data"
 msgstr "Laboratory Abnormal Results by Interpretation from Apple Health Data"
 
-#: src/health_data_parser/reporting/outputs.py:95
+#: src/health_data_parser/reporting/outputs.py:96
 msgid "Laboratory Abnormal Results from Apple Health Data"
 msgstr "Laboratory Abnormal Results from Apple Health Data"
 
-#: src/health_data_parser/reporting/outputs.py:119
+#: src/health_data_parser/reporting/outputs.py:120
 msgid "Laboratory Observations from Apple Health Data"
 msgstr "Laboratory Observations from Apple Health Data"
 
-#: src/health_data_parser/reporting/outputs.py:122 tests/test_pipeline.py:147
+#: src/health_data_parser/reporting/outputs.py:123 tests/test_pipeline.py:147
 #: tests/test_pipeline.py:148
 msgid "{0} range"
 msgstr "{0} range"
 
-#: src/health_data_parser/reporting/outputs.py:123 tests/test_pipeline.py:147
+#: src/health_data_parser/reporting/outputs.py:124 tests/test_pipeline.py:147
 #: tests/test_pipeline.py:148
 msgid "{0} result"
 msgstr "{0} result"
 
-#: src/health_data_parser/reporting/outputs.py:145
+#: src/health_data_parser/reporting/outputs.py:146
 msgid "An error occurred in writing observations data to CSV."
 msgstr "An error occurred in writing observations data to CSV."
 
-#: src/health_data_parser/reporting/outputs.py:159
+#: src/health_data_parser/reporting/outputs.py:160
 msgid "An error occurred in writing observations data to JSON: {0}"
 msgstr "An error occurred in writing observations data to JSON: {0}"
 
-#: src/health_data_parser/reporting/outputs.py:171
+#: src/health_data_parser/reporting/outputs.py:172
 msgid "An error occurred in writing observations data to PDF report: {0}"
 msgstr "An error occurred in writing observations data to PDF report: {0}"
 
@@ -1229,7 +1229,7 @@ msgstr "Abnormal Results By Code Detail"
 #: tests/reporting/test_pdf_report_sections.py:101
 #: tests/reporting/test_pdf_report_sections.py:115
 #: tests/reporting/test_pdf_report_sections.py:136
-#: tests/utils/test_translations.py:79 tests/utils/test_translations.py:88
+#: tests/utils/test_translations.py:80 tests/utils/test_translations.py:89
 msgid "All Lab Observations"
 msgstr "All Lab Observations"
 
@@ -1409,6 +1409,350 @@ msgstr "WARNING:"
 msgid "High"
 msgstr "High"
 
-#: tests/utils/test_translations.py:73
+#: tests/utils/test_translations.py:74
 msgid "Some text that has no translation"
 msgstr "Some text that has no translation"
+
+#: src/health_data_parser/pipeline.py:118
+msgid "Error processing food data: {0}"
+msgstr "Error processing food data: {0}"
+
+#: src/health_data_parser/pipeline.py:130
+msgid "Error processing symptom data: {0}"
+msgstr "Error processing symptom data: {0}"
+
+#: src/health_data_parser/pipeline.py:138
+msgid "Skipping all data present not in clinical-records folder."
+msgstr "Skipping all data present not in clinical-records folder."
+
+#: src/health_data_parser/pipeline.py:142
+msgid "export.xml not found in export directory."
+msgstr "export.xml not found in export directory."
+
+#: src/health_data_parser/pipeline.py:158
+msgid "Error creating wearable vitals graph: {0}"
+msgstr "Error creating wearable vitals graph: {0}"
+
+#: src/health_data_parser/pipeline.py:162
+msgid "Failed to generate pulse statistics graph, skipping print."
+msgstr "Failed to generate pulse statistics graph, skipping print."
+
+#: src/health_data_parser/pipeline.py:166
+msgid "Processing complete, writing data to files..."
+msgstr "Processing complete, writing data to files..."
+
+#: src/health_data_parser/pipeline.py:172
+#: src/health_data_parser/reporting/outputs.py:175
+msgid ""
+"The compiled information includes some custom data not exported from Apple "
+"Health:"
+msgstr ""
+"The compiled information includes some custom data not exported from Apple "
+"Health:"
+
+#: src/health_data_parser/analysis/abnormal.py:27
+msgid ""
+"Found missing reference range for code {0} on {1} - attempting to apply "
+"range from other results"
+msgstr ""
+"Found missing reference range for code {0} on {1} - attempting to apply "
+"range from other results"
+
+#: src/health_data_parser/analysis/vitals.py:21
+msgid "Compiling vital signs data from clinical records if present..."
+msgstr "Compiling vital signs data from clinical records if present..."
+
+#: src/health_data_parser/analysis/vitals.py:30
+msgid "Error processing vital signs data: {0}"
+msgstr "Error processing vital signs data: {0}"
+
+#: src/health_data_parser/analysis/vitals.py:50
+msgid ""
+"Skipping {0} observation on date {1} because its value or unit is missing"
+msgstr ""
+"Skipping {0} observation on date {1} because its value or unit is missing"
+
+#: src/health_data_parser/analysis/vitals.py:86
+msgid ""
+"Readings for {0} mix timezone-aware and naive times and could not be sorted;"
+" vital signs output that relies on their order may be wrong."
+msgstr ""
+"Readings for {0} mix timezone-aware and naive times and could not be sorted;"
+" vital signs output that relies on their order may be wrong."
+
+#: src/health_data_parser/analysis/vitals.py:92
+msgid "Found {0} observations for vital sign: {1}"
+msgstr "Found {0} observations for vital sign: {1}"
+
+#: src/health_data_parser/cli/diagnostic_reports.py:70
+msgid "All requested diagnostic report files generated."
+msgstr "All requested diagnostic report files generated."
+
+#: src/health_data_parser/cli/diagnostic_reports.py:72
+msgid ""
+"An error occurred in writing custom observations data to Diagnostic Report "
+"format JSON."
+msgstr ""
+"An error occurred in writing custom observations data to Diagnostic Report "
+"format JSON."
+
+#: src/health_data_parser/gui/symptoms.py:262
+msgid "Error loading symptom in row {0}: {1}"
+msgstr "Error loading symptom in row {0}: {1}"
+
+#: src/health_data_parser/gui/symptoms.py:322
+msgid "Error in row {0}: {1}"
+msgstr "Error in row {0}: {1}"
+
+#: src/health_data_parser/ingest/apple_xml.py:31
+msgid "Parsing XML..."
+msgstr "Parsing XML..."
+
+#: src/health_data_parser/ingest/apple_xml.py:39
+msgid "Error details: {0}"
+msgstr "Error details: {0}"
+
+#: src/health_data_parser/ingest/apple_xml.py:50
+msgid "Found {0} observations in XML data for: {1}"
+msgstr "Found {0} observations in XML data for: {1}"
+
+#: src/health_data_parser/ingest/apple_xml.py:72
+msgid "Exception on constructing date from XML observation"
+msgstr "Exception on constructing date from XML observation"
+
+#: src/health_data_parser/ingest/apple_xml.py:95
+msgid ""
+"Missing systolic or diastolic for blood pressure observation in XML data"
+msgstr ""
+"Missing systolic or diastolic for blood pressure observation in XML data"
+
+#: src/health_data_parser/ingest/apple_xml.py:174
+msgid "Error converting unit \"{0}\" for {1}: {2}"
+msgstr "Error converting unit \"{0}\" for {1}: {2}"
+
+#: src/health_data_parser/ingest/custom_observations.py:117
+msgid "Removing previous version of custom DiagnosticReport: {0}"
+msgstr "Removing previous version of custom DiagnosticReport: {0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:133
+msgid "Saved file: {0}"
+msgstr "Saved file: {0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:145
+msgid "No reports were saved."
+msgstr "No reports were saved."
+
+#: src/health_data_parser/ingest/custom_observations.py:210
+#: src/health_data_parser/ingest/custom_observations.py:236
+msgid "No observations data found in {0}"
+msgstr "No observations data found in {0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:216
+msgid "Custom observations data \"{0}\" can't be used: {1}"
+msgstr "Custom observations data \"{0}\" can't be used: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:68
+msgid "Observation value not found"
+msgstr "Observation value not found"
+
+#: src/health_data_parser/ingest/fhir_json.py:73
+msgid "Observation year is before start year"
+msgstr "Observation year is before start year"
+
+#: src/health_data_parser/ingest/fhir_json.py:77
+msgid "Skipping observation for code {0}"
+msgstr "Skipping observation for code {0}"
+
+#: src/health_data_parser/ingest/fhir_json.py:80
+msgid "Datecode {0} for code {1} already recorded"
+msgstr "Datecode {0} for code {1} already recorded"
+
+#: src/health_data_parser/ingest/fhir_json.py:148
+msgid ""
+"Systolic or Diastolic value not found for assumed blood pressure "
+"observation."
+msgstr ""
+"Systolic or Diastolic value not found for assumed blood pressure "
+"observation."
+
+#: src/health_data_parser/ingest/fhir_json.py:157
+msgid ""
+"Skipping observation with unparseable value for [date / code] {0} / {1}"
+msgstr ""
+"Skipping observation with unparseable value for [date / code] {0} / {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:168
+msgid ""
+"Skipping observation with excessively long value for [date / code] {0} / {1}"
+msgstr ""
+"Skipping observation with excessively long value for [date / code] {0} / {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:191
+msgid "Parsing clinical-records JSON..."
+msgstr "Parsing clinical-records JSON..."
+
+#: src/health_data_parser/ingest/fhir_json.py:210
+msgid "Skipping {0}: superseded by extra observations data"
+msgstr "Skipping {0}: superseded by extra observations data"
+
+#: src/health_data_parser/ingest/fhir_json.py:239
+msgid "Identified subject: {0}"
+msgstr "Identified subject: {0}"
+
+#: src/health_data_parser/ingest/fhir_json.py:246
+#: tests/ingest/test_fhir_json.py:159
+msgid "Error processing observation {0}: {1}"
+msgstr "Error processing observation {0}: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:264
+msgid "Skipped observation {0}: {1}"
+msgstr "Skipped observation {0}: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:268
+#: src/health_data_parser/ingest/fhir_json.py:284
+msgid "Skipping observation on date {0}"
+msgstr "Skipping observation on date {0}"
+
+#: src/health_data_parser/ingest/fhir_json.py:272
+msgid "Observation recorded for {0} on {1}"
+msgstr "Observation recorded for {0} on {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:280
+msgid "Skipped vital sign observation {0}: {1}"
+msgstr "Skipped vital sign observation {0}: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:293
+msgid "Vital sign observation category not identified: {0} / {1}"
+msgstr "Vital sign observation category not identified: {0} / {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:299
+msgid "Vital sign observation recorded for {0} on {1}"
+msgstr "Vital sign observation recorded for {0} on {1}"
+
+#: src/health_data_parser/model/food.py:32
+msgid "Using food data file: {0}"
+msgstr "Using food data file: {0}"
+
+#: src/health_data_parser/model/food.py:34
+msgid "Food data CSV file {0} is invalid, skipping food analysis."
+msgstr "Food data CSV file {0} is invalid, skipping food analysis."
+
+#: src/health_data_parser/model/food.py:98
+msgid "Error collecting date from food data record for {0}"
+msgstr "Error collecting date from food data record for {0}"
+
+#: src/health_data_parser/model/food.py:103
+msgid "Error collecting date and time from food data record for {0}"
+msgstr "Error collecting date and time from food data record for {0}"
+
+#: src/health_data_parser/model/food.py:111
+msgid ""
+"Failed to parse food data CSV file {0}, ensure the file is consistent with "
+"sample - skipping food analysis."
+msgstr ""
+"Failed to parse food data CSV file {0}, ensure the file is consistent with "
+"sample - skipping food analysis."
+
+#: src/health_data_parser/model/symptom.py:127
+msgid "Using symptom data file: {0}"
+msgstr "Using symptom data file: {0}"
+
+#: src/health_data_parser/model/symptom.py:129
+msgid "Symptom data CSV file {0} is invalid, skipping symptom analysis."
+msgstr "Symptom data CSV file {0} is invalid, skipping symptom analysis."
+
+#: src/health_data_parser/model/symptom.py:138
+msgid ""
+"Failed to parse symptom data CSV file {0}, ensure the file is consistent "
+"with sample - skipping symptom reporting."
+msgstr ""
+"Failed to parse symptom data CSV file {0}, ensure the file is consistent "
+"with sample - skipping symptom reporting."
+
+#: src/health_data_parser/model/symptom.py:144
+msgid "Symptom row {0}: {1}"
+msgstr "Symptom row {0}: {1}"
+
+#: src/health_data_parser/model/symptom.py:162
+msgid ""
+"Some symptom records were invalid and could not be processed - ensure file "
+"is consistent with sample."
+msgstr ""
+"Some symptom records were invalid and could not be processed - ensure file "
+"is consistent with sample."
+
+#: src/health_data_parser/model/units.py:126
+msgid "Calculated BMI {0} ({1} kg / {2} m^2)"
+msgstr "Calculated BMI {0} ({1} kg / {2} m^2)"
+
+#: src/health_data_parser/reporting/outputs.py:31
+#: src/health_data_parser/reporting/outputs.py:90
+msgid "No abnormal results found from current data"
+msgstr "No abnormal results found from current data"
+
+#: src/health_data_parser/reporting/outputs.py:57
+#: src/health_data_parser/reporting/outputs.py:108
+msgid "Abnormal laboratory results data from Apple Health saved to {0}"
+msgstr "Abnormal laboratory results data from Apple Health saved to {0}"
+
+#: src/health_data_parser/reporting/outputs.py:59
+#: src/health_data_parser/reporting/outputs.py:83
+msgid "An error occurred in writing abnormal results data."
+msgstr "An error occurred in writing abnormal results data."
+
+#: src/health_data_parser/reporting/outputs.py:80
+msgid ""
+"Abnormal laboratory results data from Apple Health sorted by interpretation "
+"saved to {0}"
+msgstr ""
+"Abnormal laboratory results data from Apple Health sorted by interpretation "
+"saved to {0}"
+
+#: src/health_data_parser/reporting/outputs.py:110
+msgid "An error occurred in writing abnormal results data to CSV."
+msgstr "An error occurred in writing abnormal results data to CSV."
+
+#: src/health_data_parser/reporting/outputs.py:142
+#: src/health_data_parser/reporting/outputs.py:156
+msgid "Laboratory records data from Apple Health saved to {0}"
+msgstr "Laboratory records data from Apple Health saved to {0}"
+
+#: src/health_data_parser/reporting/outputs.py:168
+msgid "Results report saved to {0}"
+msgstr "Results report saved to {0}"
+
+#: src/health_data_parser/reporting/pdf/fonts.py:33
+msgid "Report fonts {0} not available ({1}); using Helvetica."
+msgstr "Report fonts {0} not available ({1}); using Helvetica."
+
+#: src/health_data_parser/reporting/pdf/report.py:181
+msgid "Creating report cover page..."
+msgstr "Creating report cover page..."
+
+#: src/health_data_parser/reporting/pdf/report.py:314
+msgid "Adding symptoms report..."
+msgstr "Adding symptoms report..."
+
+#: src/health_data_parser/reporting/pdf/report.py:330
+msgid "Writing abnormal results summary and detail tables..."
+msgstr "Writing abnormal results summary and detail tables..."
+
+#: src/health_data_parser/reporting/pdf/report.py:372
+msgid "Writing all observations detail tables..."
+msgstr "Writing all observations detail tables..."
+
+#: src/health_data_parser/reporting/pdf/report.py:467
+msgid "Adding pulse stats graphs sections..."
+msgstr "Adding pulse stats graphs sections..."
+
+#: src/health_data_parser/reporting/pdf/report.py:539
+msgid "Adding food data report..."
+msgstr "Adding food data report..."
+
+#: src/health_data_parser/utils/csv_files.py:20
+msgid "{0} is neither UTF-8 nor in the platform encoding"
+msgstr "{0} is neither UTF-8 nor in the platform encoding"
+
+#: src/health_data_parser/utils/translations.py:42
+msgid "Switched locale to: {0}"
+msgstr "Switched locale to: {0}"

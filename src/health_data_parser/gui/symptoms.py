@@ -259,7 +259,7 @@ class SymptomManager(QWidget):
                 self.show_message(_("Error"), _("Failed to read \"{0}\": {1}").format(path, e), error=True)
                 return False
             for row_number, error in errors:
-                logger.error(f"Error loading symptom in row {row_number}: {error}")
+                logger.error(_("Error loading symptom in row {0}: {1}").format(row_number, error))
             if errors:
                 self.show_message(_("Invalid Rows"), _("{0} rows could not be read and were left out.")
                                   .format(len(errors)), error=True)
@@ -319,7 +319,7 @@ class SymptomManager(QWidget):
             self.show_message(_("Error"), _("Failed to import CSV: {0}").format(e), error=True)
             return
         for row_number, error in errors:
-            logger.error(f"Error in row {row_number}: {error}")
+            logger.error(_("Error in row {0}: {1}").format(row_number, error))
         if errors and not self.ask_yes_no(
                 _("Invalid Rows"),
                 _("Found {0} invalid rows. Continue importing valid rows?").format(len(errors))):

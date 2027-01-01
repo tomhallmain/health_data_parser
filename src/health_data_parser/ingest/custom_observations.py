@@ -114,7 +114,7 @@ def save_reports_to_json(reports, base_dir, verbose):
         try:
             file_data = json.load(open(_file))
             if "id" in file_data and file_data["id"] in reports:
-                logger.warning(f"Removing previous version of custom DiagnosticReport: {_file}")
+                logger.warning(_("Removing previous version of custom DiagnosticReport: {0}").format(_file))
                 os.remove(_file)
         except Exception as e:
             if verbose:
@@ -130,7 +130,7 @@ def save_reports_to_json(reports, base_dir, verbose):
             with open(report_path, 'w', encoding='utf-8') as f:
                 json.dump(report, f, ensure_ascii=False, indent=2)
                 if verbose:
-                    logger.info(f"Saved file: {report_path}")
+                    logger.info(_("Saved file: {0}").format(report_path))
             has_saved_report = True
 
             with open(report_path, encoding="utf-8") as f:
@@ -142,7 +142,7 @@ def save_reports_to_json(reports, base_dir, verbose):
             has_error_in_report = True
 
     if not has_saved_report:
-        logger.warning("No reports were saved.")
+        logger.warning(_("No reports were saved."))
 
     return not has_error_in_report
 
@@ -207,13 +207,14 @@ def load_custom_reports(observation_data_csv: str, verbose=False):
     try:
         reports = build_custom_reports(observation_data_csv)
         if not reports:
-            logger.warning(f"No observations data found in {observation_data_csv}")
+            logger.warning(_("No observations data found in {0}").format(observation_data_csv))
             return None
         for report_id, report in reports.items():
             validate_report(report, report_id)
         return reports
     except Exception as e:
-        logger.error(f"Custom observations data \"{observation_data_csv}\" can't be used: {e!r}")
+        logger.error(_("Custom observations data \"{0}\" can't be used: {1}")
+                     .format(observation_data_csv, repr(e)))
         if verbose:
             logger.error(traceback.format_exc())
         return None
@@ -232,6 +233,6 @@ def generate_diagnostic_report_files(observation_data_csv: str, base_dir: str, v
             logger.error(str(e))
         return False
     if not reports:
-        logger.warning(f"No observations data found in {observation_data_csv}")
+        logger.warning(_("No observations data found in {0}").format(observation_data_csv))
         return False
     return save_reports_to_json(reports, base_dir, verbose)

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-12-30 18:58-0500\n"
+"PO-Revision-Date: 2027-01-01 16:13-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: zh Team <<EMAIL>>\n"
 "Language: zh\n"
@@ -64,7 +64,7 @@ msgstr "读取额外观测数据 \"{0}\" 失败。"
 #: src/health_data_parser/pipeline.py:119
 #: src/health_data_parser/pipeline.py:121 tests/cli/test_cli.py:102
 msgid "Failed to assemble or analyze food data provided."
-msgstr "未能组装或分析提供的食品数据。"
+msgstr "未能组装或分析提供的食物数据。"
 
 #: src/health_data_parser/pipeline.py:131
 msgid "Failed to assemble symptom data provided."
@@ -216,7 +216,7 @@ msgstr "报告的受试者出生日期，如果在 export.xml 中未找到"
 msgid ""
 "Include every vital sign reading in observations.json (can be large with a "
 "wearable)"
-msgstr "在 observations.json 中包含所有生命体征读取（使用可穿戴设备时可能会很大）"
+msgstr "在 observations.json 中包含所有生命体征读数（使用可穿戴设备时数据量可能很大）"
 
 #: src/health_data_parser/cli/parse.py:60
 msgid ""
@@ -575,7 +575,7 @@ msgstr "症状数据"
 
 #: src/health_data_parser/gui/run_panel.py:62
 msgid "Food Data"
-msgstr "食品数据"
+msgstr "食物数据"
 
 #: src/health_data_parser/gui/run_panel.py:63
 msgid "Extra Observations"
@@ -611,7 +611,7 @@ msgstr "症状数据:"
 
 #: src/health_data_parser/gui/run_panel.py:101
 msgid "Food data:"
-msgstr "食品数据:"
+msgstr "食物数据:"
 
 #: src/health_data_parser/gui/run_panel.py:102
 msgid "Extra observations:"
@@ -876,7 +876,7 @@ msgstr "例如：慢性"
 msgid "Unexpected error: {0}"
 msgstr "意外错误: {0}"
 
-#: src/health_data_parser/ingest/apple_xml.py:39
+#: src/health_data_parser/ingest/apple_xml.py:41
 #: tests/ingest/test_apple_xml.py:168
 msgid "An exception occurred in parsing XML export files: {0}"
 msgstr "解析 XML 导出文件时发生异常：{0}"
@@ -896,8 +896,8 @@ msgstr "自定义观测结果 CSV 文件“{0}”无效。"
 msgid "Invalid CSV format. Expected columns: {0}"
 msgstr "CSV 格式无效。预期列：{0}"
 
-#: src/health_data_parser/model/food.py:130
-#: src/health_data_parser/model/food.py:140 tests/model/test_custom_data.py:52
+#: src/health_data_parser/model/food.py:133
+#: src/health_data_parser/model/food.py:143 tests/model/test_custom_data.py:52
 msgid "{0} ({1} records)"
 msgstr "{0} ({1} 条记录)"
 
@@ -1007,33 +1007,33 @@ msgstr "{0}: {1} - 观察到 {2}"
 msgid "Laboratory Abnormal Results by Interpretation from Apple Health Data"
 msgstr "Apple Health 数据中的实验室异常结果（按解释）"
 
-#: src/health_data_parser/reporting/outputs.py:95
+#: src/health_data_parser/reporting/outputs.py:96
 msgid "Laboratory Abnormal Results from Apple Health Data"
 msgstr "Apple Health 数据中的实验室异常结果"
 
-#: src/health_data_parser/reporting/outputs.py:119
+#: src/health_data_parser/reporting/outputs.py:120
 msgid "Laboratory Observations from Apple Health Data"
 msgstr "来自 Apple Health 数据的实验室观察"
 
-#: src/health_data_parser/reporting/outputs.py:122 tests/test_pipeline.py:147
+#: src/health_data_parser/reporting/outputs.py:123 tests/test_pipeline.py:147
 #: tests/test_pipeline.py:148
 msgid "{0} range"
 msgstr "{0}范围"
 
-#: src/health_data_parser/reporting/outputs.py:123 tests/test_pipeline.py:147
+#: src/health_data_parser/reporting/outputs.py:124 tests/test_pipeline.py:147
 #: tests/test_pipeline.py:148
 msgid "{0} result"
 msgstr "{0} 结果"
 
-#: src/health_data_parser/reporting/outputs.py:145
+#: src/health_data_parser/reporting/outputs.py:146
 msgid "An error occurred in writing observations data to CSV."
 msgstr "将观察数据写入 CSV 时发生错误。"
 
-#: src/health_data_parser/reporting/outputs.py:159
+#: src/health_data_parser/reporting/outputs.py:160
 msgid "An error occurred in writing observations data to JSON: {0}"
 msgstr "将观察数据写入 JSON 时发生错误: {0}"
 
-#: src/health_data_parser/reporting/outputs.py:171
+#: src/health_data_parser/reporting/outputs.py:172
 msgid "An error occurred in writing observations data to PDF report: {0}"
 msgstr "将观测数据写入 PDF 报告时发生错误：{0}"
 
@@ -1052,7 +1052,7 @@ msgstr "24小时平均心率（± 一个标准差）"
 #: src/health_data_parser/reporting/charts/vitals.py:195
 #: src/health_data_parser/reporting/charts/vitals.py:223
 msgid "BPM"
-msgstr "BPM"
+msgstr "次/分"
 
 #: src/health_data_parser/reporting/charts/vitals.py:196
 #: src/health_data_parser/reporting/charts/vitals.py:198
@@ -1078,7 +1078,7 @@ msgstr "Apple 步数"
 
 #: src/health_data_parser/reporting/charts/vitals.py:226
 msgid "BPM / stand min"
-msgstr "BPM / 待机分钟"
+msgstr "次/分 / 站立分钟"
 
 #: src/health_data_parser/reporting/charts/vitals.py:227
 msgid "Days"
@@ -1202,7 +1202,7 @@ msgstr "按代码异常结果详情"
 #: tests/reporting/test_pdf_report_sections.py:101
 #: tests/reporting/test_pdf_report_sections.py:115
 #: tests/reporting/test_pdf_report_sections.py:136
-#: tests/utils/test_translations.py:79 tests/utils/test_translations.py:88
+#: tests/utils/test_translations.py:80 tests/utils/test_translations.py:89
 msgid "All Lab Observations"
 msgstr "所有实验室观察"
 
@@ -1215,7 +1215,7 @@ msgstr "心率数据分析"
 #: src/health_data_parser/reporting/pdf/report.py:310
 #: src/health_data_parser/reporting/pdf/report.py:543
 msgid "Food Data Analysis"
-msgstr "食品数据分析"
+msgstr "食物数据分析"
 
 #: src/health_data_parser/reporting/pdf/report.py:315
 msgid "Symptoms Report - Including Historical"
@@ -1308,7 +1308,7 @@ msgstr ""
 msgid ""
 "\"Pulse spikes\" are instances where there is an increase of pulse by at "
 "least 40 BPM during 5 or fewer minutes."
-msgstr "\"脉冲峰值\"是指在5分钟或更短时间内脉搏至少增加40 BPM的情况。"
+msgstr "\"脉冲峰值\"是指在5分钟或更短时间内脉搏至少增加 40 次/分的情况。"
 
 #: src/health_data_parser/reporting/pdf/report.py:517
 msgid "Dates recorded:"
@@ -1334,7 +1334,7 @@ msgstr ""
 
 #: src/health_data_parser/reporting/pdf/report.py:547
 msgid "Total food records:"
-msgstr "食品记录总数："
+msgstr "食物记录总数："
 
 #: src/health_data_parser/reporting/pdf/report.py:549
 msgid "Earliest food record:"
@@ -1376,6 +1376,328 @@ msgstr "警告:"
 msgid "High"
 msgstr "高"
 
-#: tests/utils/test_translations.py:73
+#: tests/utils/test_translations.py:74
 msgid "Some text that has no translation"
 msgstr "没有翻译的文字"
+
+#: src/health_data_parser/pipeline.py:118
+msgid "Error processing food data: {0}"
+msgstr "处理食物数据时出错: {0}"
+
+#: src/health_data_parser/pipeline.py:130
+msgid "Error processing symptom data: {0}"
+msgstr "处理症状数据时发生错误: {0}"
+
+#: src/health_data_parser/pipeline.py:138
+msgid "Skipping all data present not in clinical-records folder."
+msgstr "跳过所有不在 clinical-records 文件夹中的数据。"
+
+#: src/health_data_parser/pipeline.py:142
+msgid "export.xml not found in export directory."
+msgstr "导出目录中未找到 export.xml。"
+
+#: src/health_data_parser/pipeline.py:158
+msgid "Error creating wearable vitals graph: {0}"
+msgstr "创建可穿戴设备生命体征图表时出错: {0}"
+
+#: src/health_data_parser/pipeline.py:162
+msgid "Failed to generate pulse statistics graph, skipping print."
+msgstr "脉搏统计图表生成失败，跳过打印。"
+
+#: src/health_data_parser/pipeline.py:166
+msgid "Processing complete, writing data to files..."
+msgstr "处理完成，正在将数据写入文件..."
+
+#: src/health_data_parser/pipeline.py:172
+#: src/health_data_parser/reporting/outputs.py:175
+msgid ""
+"The compiled information includes some custom data not exported from Apple "
+"Health:"
+msgstr "汇总的信息包含一些未从 Apple Health 导出的自定义数据："
+
+#: src/health_data_parser/analysis/abnormal.py:27
+msgid ""
+"Found missing reference range for code {0} on {1} - attempting to apply "
+"range from other results"
+msgstr "发现代码{0}在{1}缺少参考范围 - 正在尝试应用其他结果的范围"
+
+#: src/health_data_parser/analysis/vitals.py:21
+msgid "Compiling vital signs data from clinical records if present..."
+msgstr "正在从临床记录中汇总生命体征数据（如有）..."
+
+#: src/health_data_parser/analysis/vitals.py:30
+msgid "Error processing vital signs data: {0}"
+msgstr "处理生命体征数据时发生错误：{0}"
+
+#: src/health_data_parser/analysis/vitals.py:50
+msgid ""
+"Skipping {0} observation on date {1} because its value or unit is missing"
+msgstr "跳过日期 {1} 的 {0} 个观察，因为值或单位缺失"
+
+#: src/health_data_parser/analysis/vitals.py:86
+msgid ""
+"Readings for {0} mix timezone-aware and naive times and could not be sorted;"
+" vital signs output that relies on their order may be wrong."
+msgstr "{0} 的读数同时包含带时区和不带时区的时间，无法排序；依赖其顺序的生命体征输出结果可能有误。"
+
+#: src/health_data_parser/analysis/vitals.py:92
+msgid "Found {0} observations for vital sign: {1}"
+msgstr "发现 {0} 项关于生命体征 {1} 的观察"
+
+#: src/health_data_parser/cli/diagnostic_reports.py:70
+msgid "All requested diagnostic report files generated."
+msgstr "已生成所有请求的诊断报告文件。"
+
+#: src/health_data_parser/cli/diagnostic_reports.py:72
+msgid ""
+"An error occurred in writing custom observations data to Diagnostic Report "
+"format JSON."
+msgstr "将自定义观察数据写入诊断报告格式的 JSON 时发生错误。"
+
+#: src/health_data_parser/gui/symptoms.py:262
+msgid "Error loading symptom in row {0}: {1}"
+msgstr "加载第 {0} 行的症状时出错: {1}"
+
+#: src/health_data_parser/gui/symptoms.py:322
+msgid "Error in row {0}: {1}"
+msgstr "第 {0} 行错误：{1}"
+
+#: src/health_data_parser/ingest/apple_xml.py:31
+msgid "Parsing XML..."
+msgstr "正在解析 XML..."
+
+#: src/health_data_parser/ingest/apple_xml.py:39
+msgid "Error details: {0}"
+msgstr "错误详情：{0}"
+
+#: src/health_data_parser/ingest/apple_xml.py:50
+msgid "Found {0} observations in XML data for: {1}"
+msgstr "在 {1} 的 XML 数据中发现 {0} 个观察"
+
+#: src/health_data_parser/ingest/apple_xml.py:72
+msgid "Exception on constructing date from XML observation"
+msgstr "从 XML 观察构建日期时发生异常"
+
+#: src/health_data_parser/ingest/apple_xml.py:95
+msgid ""
+"Missing systolic or diastolic for blood pressure observation in XML data"
+msgstr "XML 数据中的血压观察缺少收缩压或舒张压"
+
+#: src/health_data_parser/ingest/apple_xml.py:174
+msgid "Error converting unit \"{0}\" for {1}: {2}"
+msgstr "转换 {1} 的单位“{0}”时出错: {2}"
+
+#: src/health_data_parser/ingest/custom_observations.py:117
+msgid "Removing previous version of custom DiagnosticReport: {0}"
+msgstr "正在移除之前的自定义 DiagnosticReport: {0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:133
+msgid "Saved file: {0}"
+msgstr "已保存文件：{0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:145
+msgid "No reports were saved."
+msgstr "没有保存任何报告。"
+
+#: src/health_data_parser/ingest/custom_observations.py:210
+#: src/health_data_parser/ingest/custom_observations.py:236
+msgid "No observations data found in {0}"
+msgstr "在 {0} 中未发现观察数据"
+
+#: src/health_data_parser/ingest/custom_observations.py:216
+msgid "Custom observations data \"{0}\" can't be used: {1}"
+msgstr "自定义观察数据“{0}”无法使用：{1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:68
+msgid "Observation value not found"
+msgstr "未找到观察值"
+
+#: src/health_data_parser/ingest/fhir_json.py:73
+msgid "Observation year is before start year"
+msgstr "观察年份早于开始年份"
+
+#: src/health_data_parser/ingest/fhir_json.py:77
+msgid "Skipping observation for code {0}"
+msgstr "跳过代码 {0} 的观察"
+
+#: src/health_data_parser/ingest/fhir_json.py:80
+msgid "Datecode {0} for code {1} already recorded"
+msgstr "代码 {1} 的日期代码 {0} 已记录"
+
+#: src/health_data_parser/ingest/fhir_json.py:148
+msgid ""
+"Systolic or Diastolic value not found for assumed blood pressure "
+"observation."
+msgstr "未找到假设的血压观察的收缩压或舒张压值。"
+
+#: src/health_data_parser/ingest/fhir_json.py:157
+msgid ""
+"Skipping observation with unparseable value for [date / code] {0} / {1}"
+msgstr "跳过值无法解析的观察：[日期 / 代码] {0} / {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:168
+msgid ""
+"Skipping observation with excessively long value for [date / code] {0} / {1}"
+msgstr "跳过 [日期 / 代码] {0} / {1} 值过长的观察"
+
+#: src/health_data_parser/ingest/fhir_json.py:191
+msgid "Parsing clinical-records JSON..."
+msgstr "正在解析临床记录 JSON..."
+
+#: src/health_data_parser/ingest/fhir_json.py:210
+msgid "Skipping {0}: superseded by extra observations data"
+msgstr "跳过 {0}：已被额外观测数据取代"
+
+#: src/health_data_parser/ingest/fhir_json.py:239
+msgid "Identified subject: {0}"
+msgstr "已识别的受试者: {0}"
+
+#: src/health_data_parser/ingest/fhir_json.py:246
+#: tests/ingest/test_fhir_json.py:159
+msgid "Error processing observation {0}: {1}"
+msgstr "处理观察 {0} 时发生错误：{1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:264
+msgid "Skipped observation {0}: {1}"
+msgstr "已跳过观察 {0}：{1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:268
+#: src/health_data_parser/ingest/fhir_json.py:284
+msgid "Skipping observation on date {0}"
+msgstr "跳过日期 {0} 的观察"
+
+#: src/health_data_parser/ingest/fhir_json.py:272
+msgid "Observation recorded for {0} on {1}"
+msgstr "已记录 {0} 在 {1} 的观察"
+
+#: src/health_data_parser/ingest/fhir_json.py:280
+msgid "Skipped vital sign observation {0}: {1}"
+msgstr "已跳过生命体征观察 {0}：{1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:293
+msgid "Vital sign observation category not identified: {0} / {1}"
+msgstr "无法识别生命体征观察类别：{0} / {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:299
+msgid "Vital sign observation recorded for {0} on {1}"
+msgstr "已记录 {0} 在 {1} 的生命体征观察"
+
+#: src/health_data_parser/model/food.py:32
+msgid "Using food data file: {0}"
+msgstr "正在使用食物数据文件：{0}"
+
+#: src/health_data_parser/model/food.py:34
+msgid "Food data CSV file {0} is invalid, skipping food analysis."
+msgstr "食物数据 CSV 文件 {0} 无效，跳过食物数据分析。"
+
+#: src/health_data_parser/model/food.py:98
+msgid "Error collecting date from food data record for {0}"
+msgstr "为 {0} 收集食物记录的日期时发生错误"
+
+#: src/health_data_parser/model/food.py:103
+msgid "Error collecting date and time from food data record for {0}"
+msgstr "收集 {0} 的食物记录的日期和时间时发生错误"
+
+#: src/health_data_parser/model/food.py:111
+msgid ""
+"Failed to parse food data CSV file {0}, ensure the file is consistent with "
+"sample - skipping food analysis."
+msgstr "食物数据 CSV 文件 {0} 解析失败，请确保文件与示例一致 - 跳过食物数据分析。"
+
+#: src/health_data_parser/model/symptom.py:127
+msgid "Using symptom data file: {0}"
+msgstr "正在使用症状数据文件: {0}"
+
+#: src/health_data_parser/model/symptom.py:129
+msgid "Symptom data CSV file {0} is invalid, skipping symptom analysis."
+msgstr "症状数据 CSV 文件 {0} 无效，跳过症状分析。"
+
+#: src/health_data_parser/model/symptom.py:138
+msgid ""
+"Failed to parse symptom data CSV file {0}, ensure the file is consistent "
+"with sample - skipping symptom reporting."
+msgstr "解析症状数据 CSV 文件 {0} 失败，请确保文件与示例一致 - 跳过症状报告。"
+
+#: src/health_data_parser/model/symptom.py:144
+msgid "Symptom row {0}: {1}"
+msgstr "症状行 {0}：{1}"
+
+#: src/health_data_parser/model/symptom.py:162
+msgid ""
+"Some symptom records were invalid and could not be processed - ensure file "
+"is consistent with sample."
+msgstr "部分症状记录无效，无法处理 - 请确保文件与示例一致。"
+
+#: src/health_data_parser/model/units.py:126
+msgid "Calculated BMI {0} ({1} kg / {2} m^2)"
+msgstr "计算出的 BMI {0} ({1} kg / {2} m^2)"
+
+#: src/health_data_parser/reporting/outputs.py:31
+#: src/health_data_parser/reporting/outputs.py:90
+msgid "No abnormal results found from current data"
+msgstr "当前数据中未发现异常结果"
+
+#: src/health_data_parser/reporting/outputs.py:57
+#: src/health_data_parser/reporting/outputs.py:108
+msgid "Abnormal laboratory results data from Apple Health saved to {0}"
+msgstr "Apple Health 数据的实验室异常结果已保存到 {0}"
+
+#: src/health_data_parser/reporting/outputs.py:59
+#: src/health_data_parser/reporting/outputs.py:83
+msgid "An error occurred in writing abnormal results data."
+msgstr "写入异常结果数据时发生错误。"
+
+#: src/health_data_parser/reporting/outputs.py:80
+msgid ""
+"Abnormal laboratory results data from Apple Health sorted by interpretation "
+"saved to {0}"
+msgstr "已按解释排序的 Apple Health 实验室异常结果数据保存至 {0}"
+
+#: src/health_data_parser/reporting/outputs.py:110
+msgid "An error occurred in writing abnormal results data to CSV."
+msgstr "将异常结果数据写入 CSV 时发生错误。"
+
+#: src/health_data_parser/reporting/outputs.py:142
+#: src/health_data_parser/reporting/outputs.py:156
+msgid "Laboratory records data from Apple Health saved to {0}"
+msgstr "Apple Health 的实验室记录数据已保存到 {0}"
+
+#: src/health_data_parser/reporting/outputs.py:168
+msgid "Results report saved to {0}"
+msgstr "结果报告已保存到 {0}"
+
+#: src/health_data_parser/reporting/pdf/fonts.py:33
+msgid "Report fonts {0} not available ({1}); using Helvetica."
+msgstr "报告字体 {0} 不可用 ({1});正在使用 Helvetica。"
+
+#: src/health_data_parser/reporting/pdf/report.py:181
+msgid "Creating report cover page..."
+msgstr "正在创建报告封面..."
+
+#: src/health_data_parser/reporting/pdf/report.py:314
+msgid "Adding symptoms report..."
+msgstr "正在添加症状到报告..."
+
+#: src/health_data_parser/reporting/pdf/report.py:330
+msgid "Writing abnormal results summary and detail tables..."
+msgstr "写入异常结果摘要和详细表..."
+
+#: src/health_data_parser/reporting/pdf/report.py:372
+msgid "Writing all observations detail tables..."
+msgstr "正在写入所有观察详情表..."
+
+#: src/health_data_parser/reporting/pdf/report.py:467
+msgid "Adding pulse stats graphs sections..."
+msgstr "正在添加脉搏统计图表章节..."
+
+#: src/health_data_parser/reporting/pdf/report.py:539
+msgid "Adding food data report..."
+msgstr "正在添加食物数据报告..."
+
+#: src/health_data_parser/utils/csv_files.py:20
+msgid "{0} is neither UTF-8 nor in the platform encoding"
+msgstr "{0} 既不是 UTF-8，也不是平台编码"
+
+#: src/health_data_parser/utils/translations.py:42
+msgid "Switched locale to: {0}"
+msgstr "语言已切换为：{0}"

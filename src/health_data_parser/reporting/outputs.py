@@ -28,7 +28,7 @@ class Reporter:
     def report_abnormal_results_by_code_then_date(self, filepath, store):
         abnormal_results = store.abnormal_results
         if len(abnormal_results) == 0:
-            logger.info("No abnormal results found from current data")
+            logger.info(_("No abnormal results found from current data"))
             return
         try:
             with open(filepath, "w", encoding="utf-8") as textfile:
@@ -54,9 +54,9 @@ class Reporter:
                     if self.verbose:
                         logger.info(line)
                     textfile.write(line + "\n")
-            logger.info(f"Abnormal laboratory results data from Apple Health saved to {filepath}")
+            logger.info(_("Abnormal laboratory results data from Apple Health saved to {0}").format(filepath))
         except Exception:
-            logger.error("An error occurred in writing abnormal results data.")
+            logger.error(_("An error occurred in writing abnormal results data."))
             if self.verbose:
                 logger.error(traceback.format_exc())
 
@@ -77,16 +77,17 @@ class Reporter:
                              for observation in abnormal_results.get(code_id, [])}
                     if found:
                         filewriter.writerow([code] + [i.value if i in found else "" for i in interpretations])
-            logger.info(f"Abnormal laboratory results data from Apple Health sorted by interpretation saved to {filepath}")
+            logger.info(_("Abnormal laboratory results data from Apple Health sorted by interpretation "
+                          "saved to {0}").format(filepath))
         except Exception:
-            logger.error("An error occurred in writing abnormal results data.")
+            logger.error(_("An error occurred in writing abnormal results data."))
             if self.verbose:
                 logger.error(traceback.format_exc())
 
     def report_abnormal_results_by_date(self, filepath, store):
         abnormal_results = store.abnormal_results
         if len(abnormal_results) == 0:
-            logger.info("No abnormal results found from current data")
+            logger.info(_("No abnormal results found from current data"))
             return
         try:
             with open(filepath, "w", newline="", encoding="utf-8") as csvfile:
@@ -104,9 +105,9 @@ class Reporter:
                         row.append("" if observation is None
                                    else observation.value_string + " " + observation.reference.tag)
                     filewriter.writerow(row)
-            logger.info(f"Abnormal laboratory results data from Apple Health saved to {filepath}")
+            logger.info(_("Abnormal laboratory results data from Apple Health saved to {0}").format(filepath))
         except Exception:
-            logger.error("An error occurred in writing abnormal results data to CSV.")
+            logger.error(_("An error occurred in writing abnormal results data to CSV."))
             if self.verbose:
                 logger.error(traceback.format_exc())
 
@@ -138,7 +139,7 @@ class Reporter:
                         tag = " " + observation.reference.tag if observation.has_reference else ""
                         row.append(observation.value_string + tag)
                     filewriter.writerow(row)
-            logger.info(f"Laboratory records data from Apple Health saved to {filepath}")
+            logger.info(_("Laboratory records data from Apple Health saved to {0}").format(filepath))
         except Exception as e:
             if self.verbose:
                 logger.error(traceback.format_exc())
@@ -152,7 +153,7 @@ class Reporter:
             json_data = build_json_data(include_observations, store, vital_signs, options)
             with open(filepath, 'w', encoding='utf-8') as f:
                 json.dump(json_data, f, cls=_DateTimeEncoder, ensure_ascii=False, indent=4)
-            logger.info(f"Laboratory records data from Apple Health saved to {filepath}")
+            logger.info(_("Laboratory records data from Apple Health saved to {0}").format(filepath))
         except Exception as e:
             if self.verbose:
                 logger.error(traceback.format_exc())
@@ -164,14 +165,14 @@ class Reporter:
             report.create_pdf(json_data, store, vital_stats_graph=vital_stats_graph,
                               symptom_charts=symptom_charts, food_chart=food_chart)
             pdf_path = os.path.join(output_dir, report.filename)
-            logger.info(f"Results report saved to {pdf_path}")
+            logger.info(_("Results report saved to {0}").format(pdf_path))
         except Exception as e:
             if self.verbose:
                 logger.error(traceback.format_exc())
             raise HealthDataParseError(_("An error occurred in writing observations data to PDF report: {0}").format(e)) from e
 
         if self.verbose and len(custom_data_files) > 0:
-            logger.info("The compiled information includes some custom data not exported from Apple Health:")
+            logger.info(_("The compiled information includes some custom data not exported from Apple Health:"))
             for filename in custom_data_files:
                 logger.info(filename)
         return pdf_path

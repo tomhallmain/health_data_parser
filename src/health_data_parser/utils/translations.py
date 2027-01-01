@@ -39,7 +39,7 @@ class I18N:
         I18N.translate = gettext.translation('base', I18N.localedir, languages=[locale], fallback=True)
         I18N.translate.install()
         if verbose:
-            logger.info("Switched locale to: " + locale)
+            logger.info(_("Switched locale to: {0}").format(locale))
 
     @staticmethod
     def _(s):

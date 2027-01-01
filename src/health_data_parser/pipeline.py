@@ -115,7 +115,7 @@ class DataParser:
                     self.food_chart = save_food_chart(self.food_data, self.output_dir)
             except Exception as e:
                 if self.verbose:
-                    logger.error(f"Error processing food data: {e}")
+                    logger.error(_("Error processing food data: {0}").format(e))
                 raise HealthDataParseError(_("Failed to assemble or analyze food data provided.")) from e
             if not self.food_data.to_print:
                 raise HealthDataParseError(_("Failed to assemble or analyze food data provided."))
@@ -127,7 +127,7 @@ class DataParser:
                 self.symptom_charts = save_symptom_charts(self.symptom_data, self.output_dir)
             except Exception as e:
                 if self.verbose:
-                    logger.error(f"Error processing symptom data: {e}")
+                    logger.error(_("Error processing symptom data: {0}").format(e))
                 raise HealthDataParseError(_("Failed to assemble symptom data provided.")) from e
             if self.symptom_charts is not None:
                 self.custom_data_files.append(options.symptom_data_csv)
@@ -135,11 +135,11 @@ class DataParser:
     def process_xml_data(self):
         if self.options.only_clinical_records:
             if self.verbose:
-                logger.info("Skipping all data present not in clinical-records folder.")
+                logger.info(_("Skipping all data present not in clinical-records folder."))
         elif os.path.exists(self.options.export_xml):
             AppleHealthXMLParser(self.vital_signs, self.options).parse(self.options.export_xml)
         else:
-            logger.warning("export.xml not found in export directory.")
+            logger.warning(_("export.xml not found in export directory."))
 
     def process_json_data(self):
         ClinicalRecordsParser(self.options, self.custom_data_files, self.store,
@@ -155,21 +155,21 @@ class DataParser:
                 vitals.earliest_xml_ordinal, vitals.pulse, vitals.hrv, vitals.steps, vitals.stand)
             self.vital_stats_graph.save_graph_images(self.output_dir)
         except Exception as e:
-            logger.error(f"Error creating wearable vitals graph: {e!r}")
+            logger.error(_("Error creating wearable vitals graph: {0}").format(repr(e)))
             if self.verbose:
                 logger.error(traceback.format_exc())
         if self.vital_stats_graph is None or not self.vital_stats_graph.to_print:
-            logger.warning("Failed to generate pulse statistics graph, skipping print.")
+            logger.warning(_("Failed to generate pulse statistics graph, skipping print."))
 
     def report(self, include_observations=True):
         if self.verbose:
-            logger.info("Processing complete, writing data to files...")
+            logger.info(_("Processing complete, writing data to files..."))
 
         if include_observations and len(self.store.observations) == 0:
             raise HealthDataParseError(_("No relevant laboratory records found in exported Apple Health data"))
 
         if len(self.custom_data_files) > 0:
-            logger.info("The compiled information includes some custom data not exported from Apple Health:")
+            logger.info(_("The compiled information includes some custom data not exported from Apple Health:"))
             for filename in self.custom_data_files:
                 logger.info(filename)
 

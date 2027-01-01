@@ -2,7 +2,9 @@ from datetime import datetime, timezone
 
 from health_data_parser.model.units import (
     VitalSignCategory, HeightUnit, WeightUnit, TemperatureUnit, calculate_bmi, convert)
+from health_data_parser.model.vitals import vital_label
 from health_data_parser.utils.logger import setup_logger
+from health_data_parser.utils.translations import _
 
 logger = setup_logger('vitals')
 
@@ -16,7 +18,7 @@ def add_clinical_vitals(store, vital_signs, options, verbose=False):
     local midnight. A date whose observations can't be processed is skipped.
     """
     if verbose:
-        logger.info("Compiling vital signs data from clinical records if present...")
+        logger.info(_("Compiling vital signs data from clinical records if present..."))
     local_tz = timezone(datetime.now().astimezone().tzinfo.utcoffset(None))
 
     for date, observations in store.vitals_by_date.items():
@@ -25,7 +27,7 @@ def add_clinical_vitals(store, vital_signs, options, verbose=False):
             _add_date(time, observations, vital_signs, options, verbose)
         except Exception as e:
             if verbose:
-                logger.error(f"Error processing vital signs data: {e}")
+                logger.error(_("Error processing vital signs data: {0}").format(e))
     vital_signs.clinical_observation_count = len(store.vitals)
 
 
@@ -45,8 +47,8 @@ def _add_date(time, observations, vital_signs, options, verbose):
                 # Without a unit, assume Fahrenheit for values too high to be Celsius
                 unit = "F" if obs.value > 45 else "C"
             else:
-                logger.warning(f"Skipping obs on date {obs.date} of category {category} "
-                               "because value or unit was None")
+                logger.warning(_("Skipping {0} observation on date {1} because its value or unit is missing")
+                               .format(vital_label(category.value), obs.date))
                 continue
         if category is VitalSignCategory.BLOOD_PRESSURE:
             vital_signs.blood_pressure.unit = unit
@@ -81,9 +83,11 @@ def _add_date(time, observations, vital_signs, options, verbose):
 def sort_vital_signs(vital_signs, verbose=False):
     unsorted = vital_signs.sort_readings()
     for name in unsorted:
-        logger.warning(f"Readings for {name} mix timezone-aware and naive times and could not be "
-                       "sorted; vital signs output that relies on their order may be wrong.")
+        logger.warning(_("Readings for {0} mix timezone-aware and naive times and could not be sorted; "
+                         "vital signs output that relies on their order may be wrong.")
+                       .format(vital_label(name)))
     if verbose:
         for series in vital_signs.reported_series:
             if series.count > 0:
-                logger.info(f"Found {series.count} observations for vital sign: {series.name}")
+                logger.info(_("Found {0} observations for vital sign: {1}")
+                            .format(series.count, vital_label(series.name)))

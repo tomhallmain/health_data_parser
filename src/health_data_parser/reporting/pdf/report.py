@@ -178,7 +178,7 @@ class Report:
 
     def add_cover_page(self, creator, json_data, include_observations):
         if self.verbose:
-            logger.info("Creating report cover page...")
+            logger.info(_("Creating report cover page..."))
         meta = json_data["meta"]
         creator.set_font(bold_font(), 15)
         creator.show_text(_("Health Records Report"))
@@ -311,7 +311,7 @@ class Report:
 
     def add_symptom_data(self, creator, symptom_charts):
         if self.verbose:
-            logger.info("Adding symptoms report...")
+            logger.info(_("Adding symptoms report..."))
         pages = [(_("Symptoms Report - Including Historical"), symptom_charts.all_symptoms_path)]
         if symptom_charts.unresolved_path is not None:
             pages.append((_("Symptoms Report - Unresolved"), symptom_charts.unresolved_path))
@@ -327,7 +327,7 @@ class Report:
 
     def add_abnormal_results_summary_table(self, creator, json_data):
         if self.verbose:
-            logger.info("Writing abnormal results summary and detail tables...")
+            logger.info(_("Writing abnormal results summary and detail tables..."))
         abnormal_results = json_data["abnormalResults"]
         includes_in_range = abnormal_results["meta"]["includesInRangeAbnormalities"]
         interpretations_by_code = abnormal_results["codesWithAbnormalResults"]
@@ -369,7 +369,7 @@ class Report:
 
     def add_observations_by_date_tables(self, creator, store):
         if self.verbose:
-            logger.info("Writing all observations detail tables...")
+            logger.info(_("Writing all observations detail tables..."))
         self._add_by_date_tables(creator, store, store.dates, store.codes, store.find_for_code,
                                  _("All Lab Observations"), highlight_abnormal=self.highlight_abnormal,
                                  gap_after_first_title=False)
@@ -464,7 +464,7 @@ class Report:
 
     def add_heart_stats(self, creator, json_data, pulse_stats_graph):
         if self.verbose:
-            logger.info("Adding pulse stats graphs sections...")
+            logger.info(_("Adding pulse stats graphs sections..."))
         creator.add_page()
         creator.set_font(bold_font(), 15)
         creator.set_leading(16)
@@ -536,7 +536,7 @@ class Report:
     def add_food_data(self, creator, food_chart):
         food_data = food_chart.food
         if self.verbose:
-            logger.info("Adding food data report...")
+            logger.info(_("Adding food data report..."))
         creator.add_page()
         creator.set_font(bold_font(), 15)
         creator.set_leading(16)

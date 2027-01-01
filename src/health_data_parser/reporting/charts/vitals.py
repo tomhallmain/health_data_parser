@@ -127,8 +127,8 @@ class VitalsStatsGraph:
     # For each day in the series, split it into minute increments and
     # calculate the average pulse during this minute
     def collect_minute_pulse_stats(self, pulse):
-        minute_values = [[] for _ in range(MINUTES_PER_DAY)]
-        minute_motions = [[] for _ in range(MINUTES_PER_DAY)]
+        minute_values = [[] for minute in range(MINUTES_PER_DAY)]
+        minute_motions = [[] for minute in range(MINUTES_PER_DAY)]
         spike_counts = [0] * MINUTES_PER_DAY
         values_in_motion = []
         values_resting = []

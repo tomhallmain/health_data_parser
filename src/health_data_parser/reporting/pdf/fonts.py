@@ -4,6 +4,7 @@ import sys
 from reportlab.pdfbase import pdfmetrics, ttfonts
 
 from health_data_parser.utils.logger import setup_logger
+from health_data_parser.utils.translations import _
 
 logger = setup_logger('pdf_fonts')
 
@@ -29,7 +30,8 @@ def report_fonts():
                 pdfmetrics.registerFont(ttfonts.TTFont(name, filename))
             return fonts[0][0], fonts[1][0]
         except Exception as e:
-            logger.warning(f"Report fonts {[f[1] for f in fonts]} not available ({e}); using Helvetica.")
+            logger.warning(_("Report fonts {0} not available ({1}); using Helvetica.")
+                           .format(", ".join(f[1] for f in fonts), e))
     return BUILT_IN_FONTS
 
 

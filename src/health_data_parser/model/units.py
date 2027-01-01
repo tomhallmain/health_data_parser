@@ -1,6 +1,7 @@
 from datetime import datetime
 from enum import Enum
 from health_data_parser.utils.logger import setup_logger
+from health_data_parser.utils.translations import _
 
 logger = setup_logger('units')
 
@@ -122,7 +123,8 @@ def calculate_bmi(normalized_height: float, normalized_weight: float,
         raise Exception("Invalid height in meters provided to calculate_bmi - would create division by zero error")
     bmi = round(weight_kilos / divisor, 2)
     if verbose:
-        logger.info(f"Calculated BMI {bmi} ({round(weight_kilos, 2)} kg / {round(height_meters, 2)} m^2)")
+        logger.info(_("Calculated BMI {0} ({1} kg / {2} m^2)")
+                    .format(bmi, round(weight_kilos, 2), round(height_meters, 2)))
     return bmi
 
 

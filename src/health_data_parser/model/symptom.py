@@ -4,6 +4,7 @@ from enum import Enum
 import os
 
 from health_data_parser.utils.logger import setup_logger
+from health_data_parser.utils.translations import _
 
 logger = setup_logger('symptom_set')
 
@@ -123,9 +124,10 @@ class SymptomSet:
         if (os.path.exists(self.symptom_data_loc)
                 and self.symptom_data_loc[-4:] == ".csv"):
             if self.verbose:
-                logger.info(f"Using symptom data file: {self.symptom_data_loc}")
+                logger.info(_("Using symptom data file: {0}").format(self.symptom_data_loc))
         else:
-            logger.warning(f"Symptom data CSV file {self.symptom_data_loc} is invalid, skipping symptom analysis.")
+            logger.warning(_("Symptom data CSV file {0} is invalid, skipping symptom analysis.")
+                           .format(self.symptom_data_loc))
             return
 
         try:
@@ -133,12 +135,13 @@ class SymptomSet:
         except Exception as e:
             if verbose:
                 logger.error(str(e))
-            logger.warning(f"Failed to parse symptom data CSV file {self.symptom_data_loc}, ensure the file is consistent with sample - skipping symptom reporting.")
+            logger.warning(_("Failed to parse symptom data CSV file {0}, ensure the file is consistent with "
+                             "sample - skipping symptom reporting.").format(self.symptom_data_loc))
             return
 
         if self.verbose:
             for row_number, error in errors:
-                logger.error(f"Symptom row {row_number}: {error}")
+                logger.error(_("Symptom row {0}: {1}").format(row_number, error))
 
         for symptom in symptoms:
             if symptom.end_date is not None and symptom.end_date.year < self.start_year:
@@ -156,7 +159,8 @@ class SymptomSet:
         self.severities.sort()
 
         if errors:
-            logger.warning("Some symptom records were invalid and could not be processed - ensure file is consistent with sample.")
+            logger.warning(_("Some symptom records were invalid and could not be processed - ensure file is "
+                             "consistent with sample."))
 
     def has_both_resolved_and_unresolved_symptoms(self):
         return any([not symptom.is_resolved for symptom in self.symptoms]) \

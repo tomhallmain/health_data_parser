@@ -1,5 +1,6 @@
 import array
 import builtins
+import logging
 import struct
 
 import pytest
@@ -88,3 +89,13 @@ class TestI18N:
         assert _("All Lab Observations") == "Alle Laborbefunde"
         # Modules that imported _ before the switch translate with the new catalog
         assert "Auffällige Ergebnisse: 0" in summary_lines({})
+
+    def test_log_messages_are_translated(self, restore_i18n, tmp_path, caplog):
+        write_mo(tmp_path / "de" / "LC_MESSAGES" / "base.mo",
+                 {"Switched locale to: {0}": "Sprache gewechselt zu: {0}"})
+        I18N.localedir = str(tmp_path)
+
+        with caplog.at_level(logging.INFO):
+            I18N.install_locale("de")
+
+        assert "Sprache gewechselt zu: de" in [r.getMessage() for r in caplog.records]

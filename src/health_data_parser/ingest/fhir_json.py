@@ -10,6 +10,7 @@ from health_data_parser.model.observation_store import ObservationStore
 from health_data_parser.model.reference_range import reference_range_or_none
 from health_data_parser.model.units import VitalSignCategory
 from health_data_parser.utils.logger import setup_logger
+from health_data_parser.utils.translations import _
 
 logger = setup_logger('observation_json_parser')
 
@@ -64,19 +65,20 @@ def parse_observation(data: dict, obs_id: str, store: ObservationStore, rules: O
     it.
     """
     if "valueString" not in data and "valueQuantity" not in data and "component" not in data:
-        raise SkipObservation("Observation value not found")
+        raise SkipObservation(_("Observation value not found"))
 
     category = observation_category(data)
     date = data["effectiveDateTime"][0:10]
     if rules.start_year is not None and int(date[0:4]) < rules.start_year:
-        raise SkipObservation("Observation year is before start year")
+        raise SkipObservation(_("Observation year is before start year"))
 
     test = LabTest(data["code"].get("text"), data["code"])
     if test.test_desc.upper() in disallowed_codes:
-        raise SkipObservation("Skipping observation for code " + test.test_desc)
+        raise SkipObservation(_("Skipping observation for code {0}").format(test.test_desc))
     test = _saved_test(test, data["code"], store)
     if store.is_recorded(date + test.primary_id):
-        raise SkipObservation(f"Datecode {date + test.primary_id} for code {test.test_desc} already recorded")
+        raise SkipObservation(_("Datecode {0} for code {1} already recorded")
+                              .format(date + test.primary_id, test.test_desc))
 
     value, value2, value_string, unit = _parse_value(data)
     value_string = _clean_value_string(value_string, date, test.test_desc, rules.skip_long_values)
@@ -142,7 +144,8 @@ def _parse_value(data: dict):
         if "unit" in component["valueQuantity"]:
             unit = component["valueQuantity"]["unit"]
     if systolic is None or diastolic is None:
-        raise SkipObservation("Systolic or Diastolic value not found for assumed blood pressure observation.")
+        raise SkipObservation(
+            _("Systolic or Diastolic value not found for assumed blood pressure observation."))
     value_string = f"{systolic}/{diastolic} {unit if unit is not None else 'mm[Hg]'}"
     return systolic, diastolic, value_string, unit
 
@@ -151,7 +154,7 @@ def _clean_value_string(value_string, date, code, skip_long_values):
     """`value_string` without a "SEE BELOW" pointer to text elsewhere in the
     report; raises SkipObservation if nothing usable is left or it's too long."""
     unparseable = SkipObservation(
-        f"Skipping observation with unparseable value for [date / code] {date} / {code}")
+        _("Skipping observation with unparseable value for [date / code] {0} / {1}").format(date, code))
     if value_string is None or value_string == "" or not re.search("[A-z0-9]", value_string):
         raise unparseable
     if "SEE BELOW" in value_string or "See Below" in value_string:
@@ -162,7 +165,8 @@ def _clean_value_string(value_string, date, code, skip_long_values):
             raise unparseable
     elif skip_long_values and len(value_string) > _LONG_VALUE_LENGTH:
         raise SkipObservation(
-            f"Skipping observation with excessively long value for [date / code] {date} / {code}")
+            _("Skipping observation with excessively long value for [date / code] {0} / {1}")
+            .format(date, code))
     return value_string
 
 
@@ -184,7 +188,7 @@ class ClinicalRecordsParser:
         self.custom_reports = custom_reports or {}
 
     def parse(self):
-        logger.info("Parsing clinical-records JSON...")
+        logger.info(_("Parsing clinical-records JSON..."))
         for f in os.listdir(self.base_dir):
             # Records are named "<ResourceType>-<id>.json"; anything else (e.g.
             # .DS_Store) gets a category matching neither branch and is skipped
@@ -203,7 +207,7 @@ class ClinicalRecordsParser:
                     # the in-memory version of the same report replaces it
                     if file_data.get("id") in self.custom_reports:
                         if self.verbose:
-                            logger.info(f"Skipping {f}: superseded by extra observations data")
+                            logger.info(_("Skipping {0}: superseded by extra observations data").format(f))
                         continue
                     self.custom_data_files.append(f_addr)
                 self._parse_diagnostic_report(file_data, f)
@@ -232,14 +236,14 @@ class ClinicalRecordsParser:
             if subject_data is not None and subject_data.get("display") is not None:
                 self.subject["name"] = subject_data["display"]
                 if self.verbose:
-                    logger.info(f"Identified subject: {self.subject['name']}")
+                    logger.info(_("Identified subject: {0}").format(self.subject["name"]))
 
     def _process_safely(self, data, obs_id):
         """Process one observation; returns whether its id is used (see parse)."""
         try:
             return self.process_observation(data, obs_id)
         except Exception as e:
-            logger.error(f"Error processing observation {obs_id}: {e!r}")
+            logger.error(_("Error processing observation {0}: {1}").format(obs_id, repr(e)))
             if self.verbose:
                 logger.error(traceback.format_exc())
             return False
@@ -257,15 +261,15 @@ class ClinicalRecordsParser:
             obs = parse_observation(data, obs_id, self.store, self.rules)
         except SkipObservation as e:
             if self.verbose:
-                logger.info(f"Skipped observation {obs_id}: {e}")
+                logger.info(_("Skipped observation {0}: {1}").format(obs_id, e))
             return True
         if obs.date in self.skip_dates:
             if self.verbose:
-                logger.info(f"Skipping observation on date {obs.date}")
+                logger.info(_("Skipping observation on date {0}").format(obs.date))
             return False
         self.store.add(obs)
         if self.verbose:
-            logger.info(f"Observation recorded for {obs.code} on {obs.date}")
+            logger.info(_("Observation recorded for {0} on {1}").format(obs.code, obs.date))
         return True
 
     def _process_vital_sign(self, data: dict, obs_id: str):
@@ -273,11 +277,11 @@ class ClinicalRecordsParser:
             obs = parse_observation(data, obs_id, self.store, self.rules, disallowed_codes=())
         except SkipObservation as e:
             if self.verbose:
-                logger.info(f"Skipped vital sign observation {obs_id}: {e}")
+                logger.info(_("Skipped vital sign observation {0}: {1}").format(obs_id, e))
             return True
         if obs.date in self.skip_dates:
             if self.verbose:
-                logger.info(f"Skipping observation on date {obs.date}")
+                logger.info(_("Skipping observation on date {0}").format(obs.date))
             return False
 
         # "Vital Signs" observations name the vital in their code; others in their category
@@ -286,10 +290,11 @@ class ClinicalRecordsParser:
             (category for category in VitalSignCategory if text and category.matches(text)), None)
         if obs.vital_sign_category is None:
             if self.verbose:
-                logger.info(f"Vital sign observation category not identified: {obs.category} / {obs.code}")
+                logger.info(_("Vital sign observation category not identified: {0} / {1}")
+                            .format(obs.category, obs.code))
             return False
 
         self.store.add_vital(obs)
         if self.verbose:
-            logger.info(f"Vital sign observation recorded for {obs.code} on {obs.date}")
+            logger.info(_("Vital sign observation recorded for {0} on {1}").format(obs.code, obs.date))
         return True

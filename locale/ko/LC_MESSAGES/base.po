@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-10-01 07:53-0400\n"
-"PO-Revision-Date: 2026-12-30 18:58-0500\n"
+"PO-Revision-Date: 2027-01-01 16:11-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ko Team <<EMAIL>>\n"
 "Language: ko\n"
@@ -162,7 +162,7 @@ msgstr "내보내기 디렉터리 대신 여기 출력물을 기록합니다 (�
 
 #: src/health_data_parser/cli/parse.py:32
 msgid "Do not parse export.xml (much faster)"
-msgstr "export.xml을 파싱하지 않음 (훨씬 빠름)"
+msgstr "export.xml을 분석하지 않음 (훨씬 빠름)"
 
 #: src/health_data_parser/cli/parse.py:33
 msgid "Exclude results from before this year"
@@ -282,7 +282,7 @@ msgstr "사용자 지정 데이터 파일을 읽는 중..."
 
 #: src/health_data_parser/gui/main_window.py:35
 msgid "Parsing export.xml..."
-msgstr "export.xml을 파싱 중..."
+msgstr "export.xml 분석 중..."
 
 #: src/health_data_parser/gui/main_window.py:36
 msgid "Reading clinical records..."
@@ -302,7 +302,7 @@ msgstr "출력 파일 및 PDF 작성 중..."
 
 #: src/health_data_parser/gui/main_window.py:63
 msgid "Apple Health Data Parser"
-msgstr "Apple 건강 데이터 파서"
+msgstr "Apple 건강 데이터 분석기"
 
 #: src/health_data_parser/gui/main_window.py:79
 msgid "Generate Report"
@@ -880,7 +880,7 @@ msgstr "예: 만성"
 msgid "Unexpected error: {0}"
 msgstr "예기치 않은 오류: {0}"
 
-#: src/health_data_parser/ingest/apple_xml.py:39
+#: src/health_data_parser/ingest/apple_xml.py:41
 #: tests/ingest/test_apple_xml.py:168
 msgid "An exception occurred in parsing XML export files: {0}"
 msgstr "XML 내보내기 파일 구문 분석 중 예외가 발생했습니다: {0}"
@@ -900,8 +900,8 @@ msgstr "사용자 지정 관찰 결과 CSV 파일 \"{0}\"이(가) 올바르지 �
 msgid "Invalid CSV format. Expected columns: {0}"
 msgstr "CSV 형식이 잘못되었습니다. 예상 열: {0}"
 
-#: src/health_data_parser/model/food.py:130
-#: src/health_data_parser/model/food.py:140 tests/model/test_custom_data.py:52
+#: src/health_data_parser/model/food.py:133
+#: src/health_data_parser/model/food.py:143 tests/model/test_custom_data.py:52
 msgid "{0} ({1} records)"
 msgstr "{0} ({1} 레코드)"
 
@@ -1011,33 +1011,33 @@ msgstr "{0}: {1} - 관측된 {2}"
 msgid "Laboratory Abnormal Results by Interpretation from Apple Health Data"
 msgstr "Apple Health 데이터의 실험실 비정상 결과(해석별)"
 
-#: src/health_data_parser/reporting/outputs.py:95
+#: src/health_data_parser/reporting/outputs.py:96
 msgid "Laboratory Abnormal Results from Apple Health Data"
 msgstr "Apple Health 데이터의 검사 이상 결과"
 
-#: src/health_data_parser/reporting/outputs.py:119
+#: src/health_data_parser/reporting/outputs.py:120
 msgid "Laboratory Observations from Apple Health Data"
 msgstr "Apple Health 데이터의 실험실 관찰"
 
-#: src/health_data_parser/reporting/outputs.py:122 tests/test_pipeline.py:147
+#: src/health_data_parser/reporting/outputs.py:123 tests/test_pipeline.py:147
 #: tests/test_pipeline.py:148
 msgid "{0} range"
 msgstr "{0} 범위"
 
-#: src/health_data_parser/reporting/outputs.py:123 tests/test_pipeline.py:147
+#: src/health_data_parser/reporting/outputs.py:124 tests/test_pipeline.py:147
 #: tests/test_pipeline.py:148
 msgid "{0} result"
 msgstr "{0} 결과"
 
-#: src/health_data_parser/reporting/outputs.py:145
+#: src/health_data_parser/reporting/outputs.py:146
 msgid "An error occurred in writing observations data to CSV."
 msgstr "관측 데이터를 CSV에 기록하는 중 오류가 발생했습니다."
 
-#: src/health_data_parser/reporting/outputs.py:159
+#: src/health_data_parser/reporting/outputs.py:160
 msgid "An error occurred in writing observations data to JSON: {0}"
 msgstr "관측 데이터를 JSON으로 기록하는 중 오류가 발생했습니다: {0}"
 
-#: src/health_data_parser/reporting/outputs.py:171
+#: src/health_data_parser/reporting/outputs.py:172
 msgid "An error occurred in writing observations data to PDF report: {0}"
 msgstr "관측 데이터 PDF 보고서에 쓰는 중 오류가 발생했습니다: {0}"
 
@@ -1056,7 +1056,7 @@ msgstr "24시간 평균 심박수 (± 1표준편차)"
 #: src/health_data_parser/reporting/charts/vitals.py:195
 #: src/health_data_parser/reporting/charts/vitals.py:223
 msgid "BPM"
-msgstr "BPM"
+msgstr "회/분"
 
 #: src/health_data_parser/reporting/charts/vitals.py:196
 #: src/health_data_parser/reporting/charts/vitals.py:198
@@ -1082,7 +1082,7 @@ msgstr "Apple 단계"
 
 #: src/health_data_parser/reporting/charts/vitals.py:226
 msgid "BPM / stand min"
-msgstr "BPM / 대기분"
+msgstr "회/분 / Stand 분"
 
 #: src/health_data_parser/reporting/charts/vitals.py:227
 msgid "Days"
@@ -1212,7 +1212,7 @@ msgstr "코드별 비정상 결과 상세"
 #: tests/reporting/test_pdf_report_sections.py:101
 #: tests/reporting/test_pdf_report_sections.py:115
 #: tests/reporting/test_pdf_report_sections.py:136
-#: tests/utils/test_translations.py:79 tests/utils/test_translations.py:88
+#: tests/utils/test_translations.py:80 tests/utils/test_translations.py:89
 msgid "All Lab Observations"
 msgstr "모든 실험실 관찰"
 
@@ -1319,7 +1319,7 @@ msgstr ""
 msgid ""
 "\"Pulse spikes\" are instances where there is an increase of pulse by at "
 "least 40 BPM during 5 or fewer minutes."
-msgstr "\"맥박 스파이크\"는 5분 이하 동안 맥박이 최소 40 BPM 증가하는 경우를 말합니다."
+msgstr "\"맥박 스파이크\"는 5분 이하 동안 맥박이 최소 40회/분 증가하는 경우를 말합니다."
 
 #: src/health_data_parser/reporting/pdf/report.py:517
 msgid "Dates recorded:"
@@ -1353,7 +1353,7 @@ msgstr "가장 이른 식품 기록:"
 
 #: src/health_data_parser/reporting/pdf/report.py:551
 msgid "Most recent food record:"
-msgstr "가장 최근 음식 기록:"
+msgstr "가장 최근 식품 기록:"
 
 #: src/health_data_parser/reporting/pdf/report.py:553
 msgid "Total meals recorded:"
@@ -1387,6 +1387,330 @@ msgstr "경고:"
 msgid "High"
 msgstr "높음"
 
-#: tests/utils/test_translations.py:73
+#: tests/utils/test_translations.py:74
 msgid "Some text that has no translation"
 msgstr "번역이 없는 텍스트"
+
+#: src/health_data_parser/pipeline.py:118
+msgid "Error processing food data: {0}"
+msgstr "식품 데이터 처리 중 오류가 발생했습니다: {0}"
+
+#: src/health_data_parser/pipeline.py:130
+msgid "Error processing symptom data: {0}"
+msgstr "증상 데이터 처리 중 오류가 발생했습니다: {0}"
+
+#: src/health_data_parser/pipeline.py:138
+msgid "Skipping all data present not in clinical-records folder."
+msgstr "clinical-records 폴더에 없는 데이터는 모두 건너뜁니다."
+
+#: src/health_data_parser/pipeline.py:142
+msgid "export.xml not found in export directory."
+msgstr "내보내기 디렉터리에서 export.xml을 찾을 수 없습니다."
+
+#: src/health_data_parser/pipeline.py:158
+msgid "Error creating wearable vitals graph: {0}"
+msgstr "웨어러블 바이탈 차트를 생성하지 못했습니다: {0}"
+
+#: src/health_data_parser/pipeline.py:162
+msgid "Failed to generate pulse statistics graph, skipping print."
+msgstr "맥박 통계 그래프 생성에 실패하여 인쇄를 건너뜁니다."
+
+#: src/health_data_parser/pipeline.py:166
+msgid "Processing complete, writing data to files..."
+msgstr "처리 완료, 데이터를 파일에 기록하는 중..."
+
+#: src/health_data_parser/pipeline.py:172
+#: src/health_data_parser/reporting/outputs.py:175
+msgid ""
+"The compiled information includes some custom data not exported from Apple "
+"Health:"
+msgstr "수집된 정보에는 Apple Health에서 내보내지 않은 사용자 지정 데이터가 포함되어 있습니다:"
+
+#: src/health_data_parser/analysis/abnormal.py:27
+msgid ""
+"Found missing reference range for code {0} on {1} - attempting to apply "
+"range from other results"
+msgstr "코드 {0}의 {1}에서 누락된 참조 범위를 발견했습니다 - 다른 결과에서 범위를 적용 시도 중"
+
+#: src/health_data_parser/analysis/vitals.py:21
+msgid "Compiling vital signs data from clinical records if present..."
+msgstr "임상 기록에서 바이탈 징후 데이터를 수집 중...(있는 경우)..."
+
+#: src/health_data_parser/analysis/vitals.py:30
+msgid "Error processing vital signs data: {0}"
+msgstr "생체 징후 데이터 처리 중 오류가 발생했습니다: {0}"
+
+#: src/health_data_parser/analysis/vitals.py:50
+msgid ""
+"Skipping {0} observation on date {1} because its value or unit is missing"
+msgstr "{1} 날짜의 관측 {0}개를 값 또는 단위가 없어 건너뛰었습니다"
+
+#: src/health_data_parser/analysis/vitals.py:86
+msgid ""
+"Readings for {0} mix timezone-aware and naive times and could not be sorted;"
+" vital signs output that relies on their order may be wrong."
+msgstr ""
+"{0}의 측정값에 타임존이 있는 시간과 없는 시간이 섞여 있어 정렬할 수 없습니다. 해당 순서에 의존하는 활력징후 출력 결과가 부정확할 "
+"수 있습니다."
+
+#: src/health_data_parser/analysis/vitals.py:92
+msgid "Found {0} observations for vital sign: {1}"
+msgstr "생체 징후 {1}에 대한 관측 {0}건을 발견했습니다"
+
+#: src/health_data_parser/cli/diagnostic_reports.py:70
+msgid "All requested diagnostic report files generated."
+msgstr "요청한 진단 보고서 파일을 모두 생성했습니다."
+
+#: src/health_data_parser/cli/diagnostic_reports.py:72
+msgid ""
+"An error occurred in writing custom observations data to Diagnostic Report "
+"format JSON."
+msgstr "사용자 지정 관측 데이터를 진단 보고서 형식 JSON으로 기록하는 중 오류가 발생했습니다."
+
+#: src/health_data_parser/gui/symptoms.py:262
+msgid "Error loading symptom in row {0}: {1}"
+msgstr "{0}행에서 증상 불러오기 오류: {1}"
+
+#: src/health_data_parser/gui/symptoms.py:322
+msgid "Error in row {0}: {1}"
+msgstr "{0}행 오류: {1}"
+
+#: src/health_data_parser/ingest/apple_xml.py:31
+msgid "Parsing XML..."
+msgstr "XML 분석 중..."
+
+#: src/health_data_parser/ingest/apple_xml.py:39
+msgid "Error details: {0}"
+msgstr "오류 상세: {0}"
+
+#: src/health_data_parser/ingest/apple_xml.py:50
+msgid "Found {0} observations in XML data for: {1}"
+msgstr "{1}의 XML 데이터에서 관측 {0}개를 발견했습니다"
+
+#: src/health_data_parser/ingest/apple_xml.py:72
+msgid "Exception on constructing date from XML observation"
+msgstr "XML 관측에서 날짜를 만드는 중 예외"
+
+#: src/health_data_parser/ingest/apple_xml.py:95
+msgid ""
+"Missing systolic or diastolic for blood pressure observation in XML data"
+msgstr "XML 데이터의 혈압 관측에 수축기 혈압 또는 이완기 혈압이 없습니다"
+
+#: src/health_data_parser/ingest/apple_xml.py:174
+msgid "Error converting unit \"{0}\" for {1}: {2}"
+msgstr "{1}의 단위 \"{0}\" 변환 오류: {2}"
+
+#: src/health_data_parser/ingest/custom_observations.py:117
+msgid "Removing previous version of custom DiagnosticReport: {0}"
+msgstr "이전 사용자 지정 DiagnosticReport 버전을 제거하는 중: {0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:133
+msgid "Saved file: {0}"
+msgstr "파일을 저장했습니다: {0}"
+
+#: src/health_data_parser/ingest/custom_observations.py:145
+msgid "No reports were saved."
+msgstr "보고서가 저장되지 않았습니다."
+
+#: src/health_data_parser/ingest/custom_observations.py:210
+#: src/health_data_parser/ingest/custom_observations.py:236
+msgid "No observations data found in {0}"
+msgstr "{0}에서 관측 데이터가 발견되지 않았습니다"
+
+#: src/health_data_parser/ingest/custom_observations.py:216
+msgid "Custom observations data \"{0}\" can't be used: {1}"
+msgstr "사용자 지정 관측 데이터 \"{0}\"을(를) 사용할 수 없습니다: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:68
+msgid "Observation value not found"
+msgstr "관측값을 찾을 수 없습니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:73
+msgid "Observation year is before start year"
+msgstr "관측 연도가 시작 연도보다 앞섭니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:77
+msgid "Skipping observation for code {0}"
+msgstr "코드 {0}에 대한 관측을 건너뜁니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:80
+msgid "Datecode {0} for code {1} already recorded"
+msgstr "코드 {1}에 대한 날짜 코드 {0}이 이미 기록되었습니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:148
+msgid ""
+"Systolic or Diastolic value not found for assumed blood pressure "
+"observation."
+msgstr "가정된 혈압 관측에 대한 수축기 또는 이완기 값이 발견되지 않았습니다."
+
+#: src/health_data_parser/ingest/fhir_json.py:157
+msgid ""
+"Skipping observation with unparseable value for [date / code] {0} / {1}"
+msgstr "분석할 수 없는 값이 있는 [날짜 / 코드] {0} / {1} 관측을 건너뛰었습니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:168
+msgid ""
+"Skipping observation with excessively long value for [date / code] {0} / {1}"
+msgstr "[날짜 / 코드] {0} / {1}의 값이 지나치게 길어 관측을 건너뜁니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:191
+msgid "Parsing clinical-records JSON..."
+msgstr "임상 기록 JSON을 분석하는 중..."
+
+#: src/health_data_parser/ingest/fhir_json.py:210
+msgid "Skipping {0}: superseded by extra observations data"
+msgstr "{0} 건너뜁니다: 추가 관측 데이터로 대체되었습니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:239
+msgid "Identified subject: {0}"
+msgstr "식별된 피험자: {0}"
+
+#: src/health_data_parser/ingest/fhir_json.py:246
+#: tests/ingest/test_fhir_json.py:159
+msgid "Error processing observation {0}: {1}"
+msgstr "관측 {0}을(를) 처리하는 중 오류가 발생했습니다: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:264
+msgid "Skipped observation {0}: {1}"
+msgstr "건너뛴 관측 {0}: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:268
+#: src/health_data_parser/ingest/fhir_json.py:284
+msgid "Skipping observation on date {0}"
+msgstr "{0} 날짜의 관측을 건너뜁니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:272
+msgid "Observation recorded for {0} on {1}"
+msgstr "{0}에 대한 {1} 관측을 기록했습니다"
+
+#: src/health_data_parser/ingest/fhir_json.py:280
+msgid "Skipped vital sign observation {0}: {1}"
+msgstr "생체 징후 관측 {0}을(를) 건너뛰었습니다: {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:293
+msgid "Vital sign observation category not identified: {0} / {1}"
+msgstr "생체 징후 관측 카테고리를 식별할 수 없습니다: {0} / {1}"
+
+#: src/health_data_parser/ingest/fhir_json.py:299
+msgid "Vital sign observation recorded for {0} on {1}"
+msgstr "{0}의 {1} 생체 징후 관측을 기록했습니다"
+
+#: src/health_data_parser/model/food.py:32
+msgid "Using food data file: {0}"
+msgstr "식품 데이터 파일을 사용 중입니다: {0}"
+
+#: src/health_data_parser/model/food.py:34
+msgid "Food data CSV file {0} is invalid, skipping food analysis."
+msgstr "식품 데이터 CSV 파일 {0}이(가) 올바르지 않습니다. 식품 분석을 건너뜁니다."
+
+#: src/health_data_parser/model/food.py:98
+msgid "Error collecting date from food data record for {0}"
+msgstr "{0} 식품 기록에서 날짜를 수집하는 중 오류가 발생했습니다"
+
+#: src/health_data_parser/model/food.py:103
+msgid "Error collecting date and time from food data record for {0}"
+msgstr "{0} 식품 기록에서 날짜와 시간을 수집하는 중 오류가 발생했습니다"
+
+#: src/health_data_parser/model/food.py:111
+msgid ""
+"Failed to parse food data CSV file {0}, ensure the file is consistent with "
+"sample - skipping food analysis."
+msgstr "식품 데이터 CSV 파일 {0} 분석에 실패했습니다. 파일이 샘플과 일치하는지 확인하세요 - 식품 데이터 분석을 건너뜁니다."
+
+#: src/health_data_parser/model/symptom.py:127
+msgid "Using symptom data file: {0}"
+msgstr "증상 데이터 파일 사용 중: {0}"
+
+#: src/health_data_parser/model/symptom.py:129
+msgid "Symptom data CSV file {0} is invalid, skipping symptom analysis."
+msgstr "증상 데이터 CSV 파일 {0}이(가) 올바르지 않아 증상 분석을 건너뜁니다."
+
+#: src/health_data_parser/model/symptom.py:138
+msgid ""
+"Failed to parse symptom data CSV file {0}, ensure the file is consistent "
+"with sample - skipping symptom reporting."
+msgstr "증상 데이터 CSV 파일 {0} 분석에 실패했습니다. 파일이 샘플과 일치하는지 확인하세요 - 증상 보고서를 건너뜁니다."
+
+#: src/health_data_parser/model/symptom.py:144
+msgid "Symptom row {0}: {1}"
+msgstr "증상 행 {0}: {1}"
+
+#: src/health_data_parser/model/symptom.py:162
+msgid ""
+"Some symptom records were invalid and could not be processed - ensure file "
+"is consistent with sample."
+msgstr "일부 증상 기록이 잘못되어 처리할 수 없습니다 - 파일이 샘플과 일치하는지 확인하십시오."
+
+#: src/health_data_parser/model/units.py:126
+msgid "Calculated BMI {0} ({1} kg / {2} m^2)"
+msgstr "계산된 BMI {0} ({1} kg / {2} m^2)"
+
+#: src/health_data_parser/reporting/outputs.py:31
+#: src/health_data_parser/reporting/outputs.py:90
+msgid "No abnormal results found from current data"
+msgstr "현재 데이터에서 비정상적인 결과가 발견되지 않았습니다"
+
+#: src/health_data_parser/reporting/outputs.py:57
+#: src/health_data_parser/reporting/outputs.py:108
+msgid "Abnormal laboratory results data from Apple Health saved to {0}"
+msgstr "Apple Health의 비정상 실험실 결과 데이터가 {0}에 저장되었습니다"
+
+#: src/health_data_parser/reporting/outputs.py:59
+#: src/health_data_parser/reporting/outputs.py:83
+msgid "An error occurred in writing abnormal results data."
+msgstr "비정상 결과 데이터를 기록하는 중 오류가 발생했습니다."
+
+#: src/health_data_parser/reporting/outputs.py:80
+msgid ""
+"Abnormal laboratory results data from Apple Health sorted by interpretation "
+"saved to {0}"
+msgstr "Apple Health의 실험실 비정상 결과 데이터(해석별)를 {0}에 저장했습니다"
+
+#: src/health_data_parser/reporting/outputs.py:110
+msgid "An error occurred in writing abnormal results data to CSV."
+msgstr "비정상 결과 데이터를 CSV에 기록하는 중 오류가 발생했습니다."
+
+#: src/health_data_parser/reporting/outputs.py:142
+#: src/health_data_parser/reporting/outputs.py:156
+msgid "Laboratory records data from Apple Health saved to {0}"
+msgstr "Apple Health 실험실 기록 데이터를 {0}에 저장했습니다"
+
+#: src/health_data_parser/reporting/outputs.py:168
+msgid "Results report saved to {0}"
+msgstr "결과 보고서가 {0}에 저장되었습니다"
+
+#: src/health_data_parser/reporting/pdf/fonts.py:33
+msgid "Report fonts {0} not available ({1}); using Helvetica."
+msgstr "보고서 글꼴 {0}을(를) 사용할 수 없습니다({1}); Helvetica를 사용합니다."
+
+#: src/health_data_parser/reporting/pdf/report.py:181
+msgid "Creating report cover page..."
+msgstr "보고서 표지를 생성하는 중..."
+
+#: src/health_data_parser/reporting/pdf/report.py:314
+msgid "Adding symptoms report..."
+msgstr "증상을 보고서에 추가하는 중..."
+
+#: src/health_data_parser/reporting/pdf/report.py:330
+msgid "Writing abnormal results summary and detail tables..."
+msgstr "비정상 결과 요약 및 상세 표를 기록하는 중..."
+
+#: src/health_data_parser/reporting/pdf/report.py:372
+msgid "Writing all observations detail tables..."
+msgstr "모든 관측 상세 표를 기록하는 중..."
+
+#: src/health_data_parser/reporting/pdf/report.py:467
+msgid "Adding pulse stats graphs sections..."
+msgstr "맥박 통계 그래프 섹션을 추가하는 중..."
+
+#: src/health_data_parser/reporting/pdf/report.py:539
+msgid "Adding food data report..."
+msgstr "식품 데이터 보고서 추가 중..."
+
+#: src/health_data_parser/utils/csv_files.py:20
+msgid "{0} is neither UTF-8 nor in the platform encoding"
+msgstr "{0}이 UTF-8도 플랫폼 인코딩도 아닙니다"
+
+#: src/health_data_parser/utils/translations.py:42
+msgid "Switched locale to: {0}"
+msgstr "로케일을 {0}로 변경했습니다"
